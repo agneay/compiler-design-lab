@@ -1,0 +1,4 @@
+Enter the input string:
+
+Number of uppercase letters : 10
+Number of lowercase letters : 16

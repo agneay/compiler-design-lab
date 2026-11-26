@@ -1,0 +1,2 @@
+int total = 100;
+float average = 25;

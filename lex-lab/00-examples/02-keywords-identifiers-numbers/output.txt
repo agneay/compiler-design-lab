@@ -1,0 +1,11 @@
+Enter a statement:
+int : Keyword
+total : Identifier
+= : Special Symbol / Operator
+100 : Integer Constant
+; : Special Symbol / Operator
+float : Keyword
+average : Identifier
+= : Special Symbol / Operator
+25 : Integer Constant
+; : Special Symbol / Operator

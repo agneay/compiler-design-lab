@@ -1,0 +1,8 @@
+# Flex / GCC build products
+lex.yy.c
+y.tab.c
+y.tab.h
+*.o
+*.out
+*.exe
+a.out

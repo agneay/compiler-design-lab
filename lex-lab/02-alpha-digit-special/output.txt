@@ -1,0 +1,5 @@
+Enter the input string:
+
+Number of alphabets          : 11
+Number of digits             : 7
+Number of special characters : 4

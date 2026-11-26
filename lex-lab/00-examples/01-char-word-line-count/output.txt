@@ -1,0 +1,5 @@
+Enter the input:
+
+Number of characters: 37
+Number of words: 7
+Number of lines: 2

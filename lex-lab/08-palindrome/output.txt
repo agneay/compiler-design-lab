@@ -1,0 +1,8 @@
+Enter word(s):
+madam : Palindrome
+compiler : Not a Palindrome
+Racecar : Palindrome
+level : Palindrome
+lex : Not a Palindrome
+12321 : Palindrome
+noon : Palindrome

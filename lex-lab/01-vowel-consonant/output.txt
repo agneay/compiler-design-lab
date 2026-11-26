@@ -1,0 +1,21 @@
+Enter the input string:
+C : Consonant
+o : Vowel
+m : Consonant
+p : Consonant
+i : Vowel
+l : Consonant
+e : Vowel
+r : Consonant
+D : Consonant
+e : Vowel
+s : Consonant
+i : Vowel
+g : Consonant
+n : Consonant
+L : Consonant
+a : Vowel
+b : Consonant
+
+Number of vowels     : 6
+Number of consonants : 11

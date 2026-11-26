@@ -1,0 +1,10 @@
+Enter the C program (Ctrl+D to end):
+Single-line comment : // Program to add two numbers
+Multi-line comment  : /* Author : Student
+   Course : 23CSE314 */
+Single-line comment : // initialise
+Multi-line comment  : /* compute sum */
+
+Number of single-line comments : 2
+Number of multi-line comments  : 2
+Total comments                 : 4

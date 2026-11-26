@@ -1,0 +1,14 @@
+Enter identifiers (separated by space/newline):
+total        : Valid identifier
+_count       : Valid identifier
+sum1         : Valid identifier
+1value       : Invalid identifier
+my-var       : Invalid identifier
+int          : Invalid identifier (reserved keyword)
+student_name : Valid identifier
+$amt         : Invalid identifier
+a@b          : Invalid identifier
+MAX_SIZE     : Valid identifier
+
+Valid identifiers   : 5
+Invalid identifiers : 5

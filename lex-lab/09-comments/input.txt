@@ -1,0 +1,12 @@
+#include <stdio.h>
+// Program to add two numbers
+/* Author : Student
+   Course : 23CSE314 */
+int main()
+{
+    int a = 5, b = 10;   // initialise
+    /* compute sum */
+    printf("// this is a string, not a comment\n");
+    printf("%d\n", a + b);
+    return 0;
+}

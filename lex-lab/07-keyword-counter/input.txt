@@ -1,0 +1,15 @@
+#include <stdio.h>
+/* while and for inside a comment are not counted */
+int main()
+{
+    int i, integer = 0;
+    float avg = 0.0;
+    for (i = 0; i < 10; i++) {
+        if (i % 2 == 0)
+            integer += i;
+        else
+            continue;
+    }
+    printf("int return while\n"); // keywords in strings are skipped
+    return 0;
+}

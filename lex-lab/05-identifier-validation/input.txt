@@ -1,0 +1,1 @@
+total _count sum1 1value my-var int student_name $amt a@b MAX_SIZE

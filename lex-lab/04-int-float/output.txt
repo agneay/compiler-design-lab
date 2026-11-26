@@ -1,0 +1,11 @@
+Enter the input:
+25 : Integer Constant
+3.14 : Floating-point Constant
+2.5e3 : Floating-point Constant
+.75 : Floating-point Constant
+6E-2 : Floating-point Constant
+100 : Integer Constant
+7. : Floating-point Constant
+
+Integer constants        : 2
+Floating-point constants : 5

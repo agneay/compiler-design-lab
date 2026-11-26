@@ -1,0 +1,16 @@
+Enter the numbers:
+25       : Positive Integer
+-14      : Negative Integer
+0        : Zero
+3.14     : Floating-point Number
+-2.5     : Floating-point Number
++7       : Positive Integer
+0.0      : Zero
+-0       : Zero
+100      : Positive Integer
+.5       : Floating-point Number
+
+Positive integers      : 3
+Negative integers      : 1
+Floating-point numbers : 3
+Zeros                  : 3
