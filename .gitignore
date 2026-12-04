@@ -6,3 +6,6 @@ y.tab.h
 *.out
 *.exe
 a.out
+
+# Word lock files
+~$*
