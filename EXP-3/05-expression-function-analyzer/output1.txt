@@ -1,0 +1,66 @@
+Name: Agneay B Nair    Roll No: CH.SC.U4CSE24102
+
+ARITHMETIC EXPRESSION DEPENDENCY AND FUNCTION ANALYZER
+
+Statement 1: result = sqrt(a * a + b * b) + max(x, y) / (p - q)
+  Assigns to        : result
+  Variables used    : a, b, x, y, p, q
+  Depends on        : no earlier statement
+  Function calls    : 2
+      sqrt    1 arg   built-in
+      max     2 args  built-in
+  Nested calls      : 0
+  Arithmetic ops    : 6  (+ 2, - 1, * 2, / 1, % 0, ^ 0)
+  Assignment ops    : 1
+  Operands          : 8 variable references, 0 constants
+  Max paren depth   : 1
+  Complexity        : 19 -> MEDIUM
+  Errors            : none
+
+Statement 2: total = (m + n) * (x - y) / 10
+  Assigns to        : total
+  Variables used    : m, n, x, y
+  Depends on        : no earlier statement
+  Function calls    : 0
+  Nested calls      : 0
+  Arithmetic ops    : 4  (+ 1, - 1, * 1, / 1, % 0, ^ 0)
+  Assignment ops    : 1
+  Operands          : 4 variable references, 1 constants
+  Max paren depth   : 1
+  Complexity        : 10 -> LOW
+  Errors            : none
+
+Statement 3: value = pow(a, 2) + log(b) * sin(theta)
+  Assigns to        : value
+  Variables used    : a, b, theta
+  Depends on        : no earlier statement
+  Function calls    : 3
+      pow     2 args  built-in
+      log     1 arg   built-in
+      sin     1 arg   built-in
+  Nested calls      : 0
+  Arithmetic ops    : 2  (+ 1, - 0, * 1, / 0, % 0, ^ 0)
+  Assignment ops    : 1
+  Operands          : 3 variable references, 1 constants
+  Max paren depth   : 1
+  Complexity        : 13 -> MEDIUM
+  Errors            : none
+
+Statement 4: score = result + total * 2 - value % 3
+  Assigns to        : score
+  Variables used    : result, total, value
+  Depends on        : result (statement 1), total (statement 2), value (statement 3)
+  Function calls    : 0
+  Nested calls      : 0
+  Arithmetic ops    : 4  (+ 1, - 1, * 1, / 0, % 1, ^ 0)
+  Assignment ops    : 1
+  Operands          : 3 variable references, 2 constants
+  Max paren depth   : 0
+  Complexity        : 9 -> LOW
+  Errors            : none
+
+================ Summary ================
+Statements analysed : 4
+Function calls      : 5
+Errors              : 0
+Variables defined   : result (stmt 1), total (stmt 2), value (stmt 3), score (stmt 4)

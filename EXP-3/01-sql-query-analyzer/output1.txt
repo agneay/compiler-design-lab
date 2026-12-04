@@ -1,0 +1,89 @@
+Name: Agneay B Nair    Roll No: CH.SC.U4CSE24102
+
+SQL QUERY ANALYZER
+
+================ Query 1 ================
+  L1   CLAUSE           : SELECT
+  L1   COLUMN NAME      : student_name
+  L1   COLUMN NAME      : department
+  L1   AGGREGATE FUNC   : AVG
+  L1   COLUMN NAME      : mark
+  L2   CLAUSE           : FROM
+  L2   TABLE NAME       : students
+  L3   CLAUSE           : WHERE
+  L3   COLUMN NAME      : mark
+  L3   COMPARISON OP    : >=
+  L3   NUMERIC CONST    : 80
+  L3   LOGICAL OP       : AND
+  L3   COLUMN NAME      : department
+  L3   COMPARISON OP    : =
+  L3   STRING LITERAL   : 'CSE'
+  L4   CLAUSE           : GROUP BY
+  L4   COLUMN NAME      : department
+  L5   CLAUSE           : HAVING
+  L5   AGGREGATE FUNC   : AVG
+  L5   COLUMN NAME      : mark
+  L5   COMPARISON OP    : >
+  L5   NUMERIC CONST    : 85
+  L6   CLAUSE           : ORDER BY
+  L6   AGGREGATE FUNC   : AVG
+  L6   COLUMN NAME      : mark
+  L6   KEYWORD          : DESC
+  ------------- Query Analysis Report -------------
+  Clauses present    : SELECT  FROM  WHERE  GROUP BY  HAVING  ORDER BY  
+  Tables             : students
+  Columns            : student_name, department, mark
+  Aggregate functions: 3
+  Aliases            : 0
+  String literals    : 1
+  Numeric constants  : 2
+  Comparison ops     : 3
+  Logical ops        : 1
+  Parentheses        : balanced
+  Terminator ';'     : present
+  Errors             : 0
+  Result             : VALID QUERY
+
+================ Query 2 ================
+  L7   CLAUSE           : SELECT
+  L7   QUALIFIED COLUMN : s.name
+  L7   KEYWORD          : AS
+  L7   COLUMN ALIAS     : student
+  L7   QUALIFIED COLUMN : c.title
+  L8   CLAUSE           : FROM
+  L8   TABLE NAME       : students
+  L8   TABLE ALIAS      : s
+  L8   KEYWORD          : JOIN
+  L8   TABLE NAME       : courses
+  L8   TABLE ALIAS      : c
+  L8   KEYWORD          : ON
+  L8   QUALIFIED COLUMN : s.course_id
+  L8   COMPARISON OP    : =
+  L8   QUALIFIED COLUMN : c.id
+  L9   CLAUSE           : WHERE
+  L9   QUALIFIED COLUMN : c.title
+  L9   COMPARISON OP    : <>
+  L9   STRING LITERAL   : 'O'Reilly Lab'
+  L9   LOGICAL OP       : OR
+  L9   QUALIFIED COLUMN : s.year
+  L9   COMPARISON OP    : =
+  L9   NUMERIC CONST    : 3
+  ------------- Query Analysis Report -------------
+  Clauses present    : SELECT  FROM  WHERE  
+  Tables             : students, courses
+  Columns            : s.name, c.title, s.course_id, c.id, s.year
+  Aggregate functions: 0
+  Aliases            : 3
+  String literals    : 1
+  Numeric constants  : 1
+  Comparison ops     : 3
+  Logical ops        : 1
+  Parentheses        : balanced
+  Terminator ';'     : present
+  Errors             : 0
+  Result             : VALID QUERY
+
+================ Summary ================
+Queries analysed : 2
+Valid queries    : 2
+Invalid queries  : 0

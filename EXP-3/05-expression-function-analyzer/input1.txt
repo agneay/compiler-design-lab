@@ -1,0 +1,4 @@
+result = sqrt(a * a + b * b) + max(x, y) / (p - q);
+total = (m + n) * (x - y) / 10;
+value = pow(a, 2) + log(b) * sin(theta);
+score = result + total * 2 - value % 3;

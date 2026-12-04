@@ -1,0 +1,88 @@
+Name: Agneay B Nair    Roll No: CH.SC.U4CSE24102
+
+ARITHMETIC EXPRESSION DEPENDENCY AND FUNCTION ANALYZER
+
+Statement 1: area = 3.14 * pow(r, ) + sqrt()
+  Assigns to        : area
+  Variables used    : r
+  Depends on        : no earlier statement
+  Function calls    : 2
+      pow     1 arg   built-in
+      sqrt    0 args  built-in
+  Nested calls      : 0
+  Arithmetic ops    : 2  (+ 1, - 0, * 1, / 0, % 0, ^ 0)
+  Assignment ops    : 1
+  Operands          : 1 variable references, 1 constants
+  Max paren depth   : 1
+  Complexity        : 9 -> LOW
+  ERROR             : empty argument in call to pow()
+  ERROR             : pow() expects 2 argument(s) but 1 were passed
+  ERROR             : sqrt() called with an empty argument list
+
+Statement 2: ratio = (x + y / 0
+  Assigns to        : ratio
+  Variables used    : x, y
+  Depends on        : no earlier statement
+  Function calls    : 0
+  Nested calls      : 0
+  Arithmetic ops    : 2  (+ 1, - 0, * 0, / 1, % 0, ^ 0)
+  Assignment ops    : 1
+  Operands          : 2 variable references, 1 constants
+  Max paren depth   : 1
+  Complexity        : 6 -> LOW
+  ERROR             : division by literal zero ('/ 0')
+  ERROR             : unmatched '(' - missing ')'
+
+Statement 3: speed = distance / 0.0 + max(a, b, c))
+  Assigns to        : speed
+  Variables used    : distance, a, b, c
+  Depends on        : no earlier statement
+  Function calls    : 1
+      max     3 args  built-in
+  Nested calls      : 0
+  Arithmetic ops    : 2  (+ 1, - 0, * 0, / 1, % 0, ^ 0)
+  Assignment ops    : 1
+  Operands          : 4 variable references, 1 constants
+  Max paren depth   : 1
+  Complexity        : 10 -> LOW
+  ERROR             : division by literal zero ('/ 0.0')
+  ERROR             : max() expects 2 argument(s) but 3 were passed
+  ERROR             : unmatched ')'
+
+Statement 4: z = log(sin(cos(theta))) * area / ratio
+  Assigns to        : z
+  Variables used    : theta, area, ratio
+  Depends on        : area (statement 1), ratio (statement 2)
+  Function calls    : 3
+      nested call  sin() inside log()
+      nested call  cos() inside sin()
+      cos     1 arg   built-in
+      sin     1 arg   built-in
+      log     1 arg   built-in
+  Nested calls      : 2
+  Arithmetic ops    : 2  (+ 0, - 0, * 1, / 1, % 0, ^ 0)
+  Assignment ops    : 1
+  Operands          : 3 variable references, 0 constants
+  Max paren depth   : 3
+  Complexity        : 18 -> MEDIUM
+  ERROR             : statement not terminated with ';'
+
+Statement 5: w = mean(a, b) + $k
+  Assigns to        : w
+  Variables used    : a, b, k
+  Depends on        : no earlier statement
+  Function calls    : 1
+      mean    2 args  user-defined
+  Nested calls      : 0
+  Arithmetic ops    : 1  (+ 1, - 0, * 0, / 0, % 0, ^ 0)
+  Assignment ops    : 1
+  Operands          : 3 variable references, 0 constants
+  Max paren depth   : 1
+  Complexity        : 7 -> LOW
+  ERROR             : invalid character '$'
+
+================ Summary ================
+Statements analysed : 5
+Function calls      : 7
+Errors              : 10
+Variables defined   : area (stmt 1), ratio (stmt 2), speed (stmt 3), z (stmt 4), w (stmt 5)

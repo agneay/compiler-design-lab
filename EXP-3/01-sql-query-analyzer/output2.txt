@@ -1,0 +1,97 @@
+Name: Agneay B Nair    Roll No: CH.SC.U4CSE24102
+
+SQL QUERY ANALYZER
+
+================ Query 1 ================
+  L1   CLAUSE           : SELECT
+  L1   COLUMN NAME      : name
+  L1   AGGREGATE FUNC   : COUNT
+  L1   COLUMN NAME      : id
+  L1   CLAUSE           : FROM
+  L1   TABLE NAME       : employees
+  L1   CLAUSE           : WHERE
+  L1   COLUMN NAME      : city
+  L1   COMPARISON OP    : =
+  [line 1] ERROR: unterminated string literal 'Chennai;
+  [line 2] ERROR: 1 unmatched '(' in query
+  [line 2] ERROR: missing statement terminator ';'
+  ------------- Query Analysis Report -------------
+  Clauses present    : SELECT  FROM  WHERE  
+  Tables             : employees
+  Columns            : name, id, city
+  Aggregate functions: 1
+  Aliases            : 0
+  String literals    : 0
+  Numeric constants  : 0
+  Comparison ops     : 1
+  Logical ops        : 0
+  Parentheses        : UNBALANCED
+  Terminator ';'     : MISSING
+  Errors             : 3
+  Result             : INVALID QUERY
+
+================ Query 2 ================
+  L2   CLAUSE           : SELECT
+  L2   COLUMN NAME      : emp_name
+  L2   KEYWORD          : AS
+  L2   COLUMN ALIAS     : name
+  L2   COLUMN NAME      : salary
+  L2   CLAUSE           : ORDER BY
+  L2   COLUMN NAME      : salary
+  L2   KEYWORD          : DESC
+  [line 2] ERROR: clause WHERE appears after ORDER BY (wrong order)
+  L2   CLAUSE           : WHERE
+  L2   COLUMN NAME      : salary
+  L2   COMPARISON OP    : >
+  L2   NUMERIC CONST    : 50000
+  [line 2] ERROR: missing mandatory clause FROM
+  ------------- Query Analysis Report -------------
+  Clauses present    : SELECT  WHERE  ORDER BY  
+  Tables             : none
+  Columns            : emp_name, salary
+  Aggregate functions: 0
+  Aliases            : 1
+  String literals    : 0
+  Numeric constants  : 1
+  Comparison ops     : 1
+  Logical ops        : 0
+  Parentheses        : balanced
+  Terminator ';'     : present
+  Errors             : 2
+  Result             : INVALID QUERY
+
+================ Query 3 ================
+  L3   CLAUSE           : SELECT
+  L3   COLUMN NAME      : dept
+  L3   AGGREGATE FUNC   : SUM
+  L3   COLUMN NAME      : salary
+  L3   CLAUSE           : FROM
+  L3   TABLE NAME       : employees
+  L3   CLAUSE           : GROUP BY
+  L3   COLUMN NAME      : dept
+  L3   CLAUSE           : HAVING
+  L3   AGGREGATE FUNC   : SUM
+  L3   COLUMN NAME      : salary
+  [line 3] ERROR: unmatched ')'
+  L3   COMPARISON OP    : >
+  L3   NUMERIC CONST    : 100000
+  [line 4] ERROR: missing statement terminator ';'
+  ------------- Query Analysis Report -------------
+  Clauses present    : SELECT  FROM  GROUP BY  HAVING  
+  Tables             : employees
+  Columns            : dept, salary
+  Aggregate functions: 2
+  Aliases            : 0
+  String literals    : 0
+  Numeric constants  : 1
+  Comparison ops     : 1
+  Logical ops        : 0
+  Parentheses        : UNBALANCED
+  Terminator ';'     : MISSING
+  Errors             : 2
+  Result             : INVALID QUERY
+
+================ Summary ================
+Queries analysed : 3
+Valid queries    : 0
+Invalid queries  : 3

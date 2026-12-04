@@ -1,0 +1,38 @@
+Name: Agneay B Nair    Roll No: CH.SC.U4CSE24102
+
+HTML TAG STRUCTURE AND ATTRIBUTE ANALYZER
+
+  L1   OPENING      <html>  depth 1
+  L2   OPENING      <head>  depth 2
+  L3   OPENING      <title>  depth 3
+  L3   TEXT         "Student Portal"
+  L3   CLOSING      </title>
+  L4   CLOSING      </head>
+  L5   OPENING      <body>  depth 2
+  L6   OPENING      <h1>  depth 3
+         attribute  class    = "heading"  (double-quoted)
+  L6   TEXT         "Welcome"
+  L6   CLOSING      </h1>
+  L7   OPENING      <a>  depth 3
+         attribute  href     = "https://example.com"  (double-quoted)
+  L7   TEXT         "Visit"
+  L7   CLOSING      </a>
+  L8   SELF-CLOSING <img> (void element)
+         attribute  src      = "photo.jpg"  (double-quoted)
+         attribute  alt      = "Profile"  (double-quoted)
+  L9   CLOSING      </body>
+  L10  CLOSING      </html>
+
+---------------- Structure Report ----------------
+Opening tags        : 6
+Closing tags        : 6
+Self-closing / void : 1
+Attributes          : 4 (double-quoted 4, single-quoted 0, unquoted 0)
+Headings <h1>-<h6>  : 1
+Paragraphs <p>      : 0
+Hyperlinks <a>      : 1
+Images <img>        : 1
+Text segments       : 3
+Warnings            : 0
+Errors              : 0
+Result              : WELL-FORMED HTML

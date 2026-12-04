@@ -1,0 +1,57 @@
+Name: Agneay B Nair    Roll No: CH.SC.U4CSE24102
+
+HTML TAG STRUCTURE AND ATTRIBUTE ANALYZER
+
+  L1   DOCTYPE      <!DOCTYPE html>
+  L2   OPENING      <html>  depth 1
+  L3   OPENING      <body>  depth 2
+  [line 5] ERROR: duplicate attribute 'class' in <h2>
+  L5   OPENING      <h2>  depth 3
+         attribute  class    = "title"  (double-quoted)
+         attribute  id       = 'main'  (single-quoted)
+         attribute  class    = "big"  (double-quoted)
+  L5   TEXT         "Results"
+  L5   CLOSING      </h2>
+  L6   OPENING      <p>  depth 3
+  L6   TEXT         "Marks:"
+  L6   OPENING      <b>  depth 4
+  L6   OPENING      <i>  depth 5
+  L6   TEXT         "92"
+  L6   CLOSING      </b>
+  [line 6] ERROR: improper nesting: <i> (line 6) not closed before </b>
+  L6   CLOSING      </i>
+  [line 6] ERROR: closing tag </i> has no matching opening tag
+  [line 7] WARNING: attribute 'target' value is not quoted
+  [line 7] ERROR: <a> missing mandatory attribute 'href'
+  L7   OPENING      <a>  depth 4
+  L7   TEXT         "Download"
+  L7   CLOSING      </a>
+  [line 8] ERROR: <img> missing mandatory attribute 'src'
+  L8   SELF-CLOSING <img> (/>)
+         attribute  alt      = "Logo"  (double-quoted)
+         attribute  width    = '120'  (single-quoted)
+  L9   OPENING      <div>  depth 4
+  L9   OPENING      <p>  depth 5
+  L9   TEXT         "Unclosed paragraph"
+  L9   CLOSING      </div>
+  [line 9] ERROR: improper nesting: <p> (line 9) not closed before </div>
+  L10  CLOSING      </span>
+  [line 10] ERROR: closing tag </span> has no matching opening tag
+  L11  SELF-CLOSING <br> (/>)
+  L12  CLOSING      </body>
+  [line 12] ERROR: improper nesting: <p> (line 6) not closed before </body>
+  [line 2] ERROR: missing closing tag for <html>
+
+---------------- Structure Report ----------------
+Opening tags        : 9
+Closing tags        : 7
+Self-closing / void : 2
+Attributes          : 6 (double-quoted 3, single-quoted 2, unquoted 1)
+Headings <h1>-<h6>  : 1
+Paragraphs <p>      : 2
+Hyperlinks <a>      : 1
+Images <img>        : 1
+Text segments       : 5
+Warnings            : 1
+Errors              : 9
+Result              : INVALID HTML STRUCTURE

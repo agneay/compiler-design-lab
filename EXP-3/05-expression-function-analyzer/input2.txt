@@ -1,0 +1,5 @@
+area = 3.14 * pow(r, ) + sqrt();
+ratio = (x + y / 0;
+speed = distance / 0.0 + max(a, b, c));
+z = log(sin(cos(theta))) * area / ratio
+w = mean(a, b) + $k;

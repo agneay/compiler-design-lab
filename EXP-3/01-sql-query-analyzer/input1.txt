@@ -1,0 +1,9 @@
+SELECT student_name, department, AVG(mark)
+FROM students
+WHERE mark >= 80 AND department = 'CSE'
+GROUP BY department
+HAVING AVG(mark) > 85
+ORDER BY AVG(mark) DESC;
+SELECT s.name AS student, c.title
+FROM students s JOIN courses c ON s.course_id = c.id
+WHERE c.title <> 'O''Reilly Lab' OR s.year = 3;

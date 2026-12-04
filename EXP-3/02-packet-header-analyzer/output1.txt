@@ -1,0 +1,64 @@
+Name: Agneay B Nair    Roll No: CH.SC.U4CSE24102
+
+NETWORK PACKET HEADER ANALYZER
+
+PACKET 1 (line 1)
+  VERSION     : 4                IP version 4
+  SOURCE      : 192.168.1.10     IPv4 address (valid octets)
+  DESTINATION : 10.0.0.5         IPv4 address (valid octets)
+  PROTOCOL    : TCP              protocol recognised
+  PORT        : 443              valid port
+  LENGTH      : 1500             total length in bytes
+  ---------- Packet Classification Report ----------
+  Version       : IPv4
+  Source        : 192.168.1.10 (private)
+  Destination   : 10.0.0.5 (private)
+  Protocol      : TCP
+  Port          : 443 (well-known, HTTPS)
+  Length        : 1500 bytes
+  Traffic       : private -> private
+  Errors        : 0
+  Status        : VALID PACKET
+
+PACKET 2 (line 9)
+  VERSION     : 4                IP version 4
+  SOURCE      : 10.0.0.5         IPv4 address (valid octets)
+  DESTINATION : 8.8.8.8          IPv4 address (valid octets)
+  PROTOCOL    : UDP              protocol recognised
+  PORT        : 53               valid port
+  LENGTH      : 512              total length in bytes
+  ---------- Packet Classification Report ----------
+  Version       : IPv4
+  Source        : 10.0.0.5 (private)
+  Destination   : 8.8.8.8 (public)
+  Protocol      : UDP
+  Port          : 53 (well-known, DNS)
+  Length        : 512 bytes
+  Traffic       : private -> public
+  Errors        : 0
+  Status        : VALID PACKET
+
+PACKET 3 (line 17)
+  VERSION     : 4                IP version 4
+  SOURCE      : 172.16.4.20      IPv4 address (valid octets)
+  DESTINATION : 172.16.4.1       IPv4 address (valid octets)
+  PROTOCOL    : ICMP             protocol recognised
+  LENGTH      : 84               total length in bytes
+  ---------- Packet Classification Report ----------
+  Version       : IPv4
+  Source        : 172.16.4.20 (private)
+  Destination   : 172.16.4.1 (private)
+  Protocol      : ICMP
+  Length        : 84 bytes
+  Traffic       : private -> private
+  Errors        : 0
+  Status        : VALID PACKET
+
+================ Traffic Summary ================
+Packets processed : 3
+TCP packets       : 1
+UDP packets       : 1
+ICMP packets      : 1
+Unknown protocol  : 0
+Valid packets     : 3
+Malformed packets : 0

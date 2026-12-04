@@ -1,0 +1,82 @@
+Name: Agneay B Nair    Roll No: CH.SC.U4CSE24102
+
+NETWORK PACKET HEADER ANALYZER
+
+PACKET 1 (line 1)
+    [line 2] ERROR: unsupported IP version 6 (expected 4)
+    [line 3] ERROR: invalid IPv4 address 192.168.1.256 (octet 4 out of 0-255)
+    [line 4] ERROR: malformed value '10.0.0' for DESTINATION
+    [line 5] ERROR: unknown protocol 'FTPX' (expected TCP, UDP or ICMP)
+    [line 6] ERROR: port 70000 out of range 0-65535
+  LENGTH      : 1500             total length in bytes
+  ---------- Packet Classification Report ----------
+  Version       : invalid / missing
+  Source        : -
+  Destination   : -
+  Protocol      : -
+  Length        : 1500 bytes
+  Errors        : 5
+  Status        : MALFORMED PACKET
+
+PACKET 2 (line 9)
+  VERSION     : 4                IP version 4
+  SOURCE      : 10.0.0.7         IPv4 address (valid octets)
+  PROTOCOL    : TCP              protocol recognised
+    [line 13] ERROR: length 12 out of range 20-65535 bytes
+    [line 14] ERROR: unknown field 'CHECKSUM'
+    [line 15] ERROR: missing mandatory field DESTINATION
+    [line 15] ERROR: missing mandatory field PORT for TCP
+  ---------- Packet Classification Report ----------
+  Version       : IPv4
+  Source        : 10.0.0.7 (private)
+  Destination   : -
+  Protocol      : TCP
+  Errors        : 4
+  Status        : MALFORMED PACKET
+
+PACKET 3 (line 16)
+  VERSION     : 4                IP version 4
+  SOURCE      : 192.168.0.2      IPv4 address (valid octets)
+    [line 19] ERROR: duplicate field SOURCE
+  SOURCE      : 192.168.0.3      IPv4 address (valid octets)
+  DESTINATION : 192.168.0.9      IPv4 address (valid octets)
+  PROTOCOL    : UDP              protocol recognised
+    [line 22] ERROR: malformed field line 'PORT 8080' (expected FIELD: value)
+    [line 23] ERROR: malformed value '80abc' for PORT
+    [line 25] ERROR: field LENGTH has no value
+  ---------- Packet Classification Report ----------
+  Version       : IPv4
+  Source        : 192.168.0.3 (private)
+  Destination   : 192.168.0.9 (private)
+  Protocol      : UDP
+  Traffic       : private -> private
+  Errors        : 4
+  Status        : MALFORMED PACKET
+
+PACKET 4 (line 26)
+  VERSION     : 4                IP version 4
+  SOURCE      : 127.0.0.1        IPv4 address (valid octets)
+  DESTINATION : 127.0.0.1        IPv4 address (valid octets)
+  PROTOCOL    : TCP              protocol recognised
+  PORT        : 22               valid port
+  LENGTH      : 60               total length in bytes
+    [line 33] ERROR: missing closing '}' for packet
+  ---------- Packet Classification Report ----------
+  Version       : IPv4
+  Source        : 127.0.0.1 (loopback)
+  Destination   : 127.0.0.1 (loopback)
+  Protocol      : TCP
+  Port          : 22 (well-known, SSH)
+  Length        : 60 bytes
+  Traffic       : loopback -> loopback
+  Errors        : 1
+  Status        : MALFORMED PACKET
+
+================ Traffic Summary ================
+Packets processed : 4
+TCP packets       : 2
+UDP packets       : 1
+ICMP packets      : 0
+Unknown protocol  : 1
+Valid packets     : 0
+Malformed packets : 4

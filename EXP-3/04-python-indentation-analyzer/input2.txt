@@ -1,0 +1,14 @@
+def calculate_total(price, quantity):
+if quantity > 0:
+total = price * quantity
+class Inventory:
+    def add(self, name, qty)
+        self.items = {"pen": 2, "book": [1, 2}
+          print("Added", name))
+        if qty > 10 :
+            print('Bulk order: # not a comment)
+      return True
+	def remove(self):
+    	return None
+    while True
+        count = (count + 1

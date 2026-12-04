@@ -1,0 +1,3 @@
+SELECT name, COUNT(id FROM employees WHERE city = 'Chennai;
+SELECT emp_name AS name, salary ORDER BY salary DESC WHERE salary > 50000;
+SELECT dept, SUM(salary) FROM employees GROUP BY dept HAVING SUM(salary)) > 100000

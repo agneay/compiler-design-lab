@@ -1,0 +1,10 @@
+<html>
+<head>
+<title>Student Portal</title>
+</head>
+<body>
+<h1 class="heading">Welcome</h1>
+<a href="https://example.com">Visit</a>
+<img src="photo.jpg" alt="Profile">
+</body>
+</html>

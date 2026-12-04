@@ -1,0 +1,12 @@
+def calculate_total(price, quantity):
+    # apply a discount on large purchases
+    if quantity > 0:
+        total = price * quantity
+        if total > 1000:
+            print("Discount applicable")
+        else:
+            print("Regular purchase")
+    else:
+        print("Invalid quantity")
+
+calculate_total(500, 3)

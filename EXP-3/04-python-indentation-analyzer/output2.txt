@@ -1,0 +1,46 @@
+Name: Agneay B Nair    Roll No: CH.SC.U4CSE24102
+
+PYTHON INDENTATION AND BLOCK STRUCTURE ANALYZER
+
+  L1   indent 0  level 0 | def calculate_total(price, quantity):   <- block opener 'def'
+  L2   indent 0  level 0 | if quantity > 0:   <- block opener 'if'
+        INDENTATION ERROR: expected an indented block after 'def' on line 1
+  L3   indent 0  level 0 | total = price * quantity
+        INDENTATION ERROR: expected an indented block after 'if' on line 2
+  L4   indent 0  level 0 | class Inventory:   <- block opener 'class'
+  L5   indent 4  level 1 | def add(self, name, qty)   <- block opener 'def'
+        SYNTAX ERROR: missing ':' after 'def' statement
+  L6   indent 8  level 2 | self.items = {"pen": 2, "book": [1, 2}
+        SYNTAX ERROR: '}' does not match '[' opened on line 6
+  L7   indent 10 level 3 | print("Added", name))
+        INDENTATION ERROR: unexpected indent (10 columns, block level is 8)
+        SYNTAX ERROR: unmatched ')'
+  L8   indent 8  level 2 | if qty > 10 :   <- block opener 'if'
+  L9   indent 12 level 3 | print('Bulk order: # not a comment)
+        SYNTAX ERROR: unterminated string literal (line 9)
+  L10  indent 6  level 2 | return True
+        INDENTATION ERROR: unindent to 6 does not match any outer indentation level
+  L11  indent 8  level 3 | def remove(self):   <- block opener 'def'
+        INDENTATION ERROR: unexpected indent (8 columns, block level is 6)
+  L12  indent 8  level 3 | return None
+        INDENTATION ERROR: inconsistent use of tabs and spaces
+        INDENTATION ERROR: expected an indented block after 'def' on line 11
+  L13  indent 4  level 1 | while True   <- block opener 'while'
+        SYNTAX ERROR: missing ':' after 'while' statement
+  EOF
+        SYNTAX ERROR: '(' opened on line 14 is never closed
+
+------------------ Analysis Report ------------------
+Logical lines         : 13
+Blocks opened         : 4
+Maximum nesting level : 3
+Indentation errors    : 7
+Other syntax errors   : 6
+Keywords              : 12 (def x3, if x2, class x1, return x2, True x2, None x1, while x1)
+Identifiers           : 22 occurrences, 13 unique
+  unique identifiers  : calculate_total, price, quantity, total, Inventory, add, self, name, qty, items, print, remove, count
+Numeric constants     : 6 (unique: 0, 2, 1, 10)
+String literals       : 3
+Operators/delimiters  : 35
+Comments              : 0
+Result                : INVALID BLOCK STRUCTURE

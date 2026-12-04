@@ -1,0 +1,29 @@
+Name: Agneay B Nair    Roll No: CH.SC.U4CSE24102
+
+PYTHON INDENTATION AND BLOCK STRUCTURE ANALYZER
+
+  L1   indent 0  level 0 | def calculate_total(price, quantity):   <- block opener 'def'
+  L3   indent 4  level 1 | if quantity > 0:   <- block opener 'if'
+  L4   indent 8  level 2 | total = price * quantity
+  L5   indent 8  level 2 | if total > 1000:   <- block opener 'if'
+  L6   indent 12 level 3 | print("Discount applicable")
+  L7   indent 8  level 2 | else:   <- block opener 'else'
+  L8   indent 12 level 3 | print("Regular purchase")
+  L9   indent 4  level 1 | else:   <- block opener 'else'
+  L10  indent 8  level 2 | print("Invalid quantity")
+  L12  indent 0  level 0 | calculate_total(500, 3)
+
+------------------ Analysis Report ------------------
+Logical lines         : 10
+Blocks opened         : 5
+Maximum nesting level : 3
+Indentation errors    : 0
+Other syntax errors   : 0
+Keywords              : 5 (def x1, if x2, else x2)
+Identifiers           : 12 occurrences, 5 unique
+  unique identifiers  : calculate_total, price, quantity, total, print
+Numeric constants     : 4 (unique: 0, 1000, 500, 3)
+String literals       : 3
+Operators/delimiters  : 21
+Comments              : 1
+Result                : VALID BLOCK STRUCTURE
