@@ -9,3 +9,6 @@ a.out
 
 # Word lock files
 ~$*
+
+# Python
+__pycache__/

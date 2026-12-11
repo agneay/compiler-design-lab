@@ -41,6 +41,46 @@ def md_bullets(body):
     return [l[2:].strip() for l in body.splitlines() if l.startswith("- ")]
 
 
+def md_blocks(body):
+    """Markdown body -> render blocks: ("p", text), ("code", text),
+    ("table", headers, rows, False) and ("ol", [(item, [sub-items])])."""
+    blocks, lines, i = [], body.splitlines(), 0
+    while i < len(lines):
+        line = lines[i]
+        if not line.strip():
+            i += 1
+        elif line.startswith("```"):
+            j = i + 1
+            while not lines[j].startswith("```"):
+                j += 1
+            blocks.append(("code", "\n".join(lines[i + 1:j])))
+            i = j + 1
+        elif line.startswith("|"):
+            j = i
+            while j < len(lines) and lines[j].startswith("|"):
+                j += 1
+            chunk = "\n".join(lines[i:j])
+            headers = [c.strip() for c in re.split(r"(?<!\\)\|", lines[i].strip())[1:-1]]
+            blocks.append(("table", headers, md_table(chunk), False))
+            i = j
+        elif re.match(r"\d+\. ", line):
+            items = []
+            while i < len(lines) and (re.match(r"\d+\. ", lines[i]) or lines[i].startswith("   - ")):
+                if lines[i].startswith("   - "):
+                    items[-1][1].append(lines[i][5:].strip())
+                else:
+                    items.append((re.sub(r"^\d+\.\s*", "", lines[i]).strip(), []))
+                i += 1
+            blocks.append(("ol", items))
+        else:
+            j = i
+            while j < len(lines) and lines[j].strip() and not re.match(r"(```|\||\d+\. )", lines[j]):
+                j += 1
+            blocks.append(("p", " ".join(l.strip() for l in lines[i:j])))
+            i = j
+    return blocks
+
+
 def plain(text):
     """Markdown inline text -> plain text (Word)."""
     text = re.sub(r"``\s?(.+?)\s?``", r"\1", text.replace("**", ""))
@@ -112,6 +152,55 @@ def load_exp3():
             "result": sec["Result"],
         })
     return exps
+
+
+def load_exp4():
+    d = ROOT / "EXP-4"
+    readme = (d / "README.md").read_text(encoding="utf-8")
+    sec = md_sections(readme)
+
+    # "To design ... and:" followed by a numbered list -> one sentence
+    aim_lines = [l.strip() for l in sec["Aim"].splitlines() if l.strip()]
+    items = [re.sub(r"^\d+\.\s*", "", l).rstrip(";.") for l in aim_lines[1:]]
+    aim = aim_lines[0].rstrip(":") + " " + " ".join(f"({n}) {t};" for n, t in enumerate(items, 1)).rstrip(";") + "."
+
+    blocks = []
+    for sub in re.split(r"^### ", sec["Design"], flags=re.M)[1:]:
+        heading, _, body = sub.partition("\n")
+        blocks.append(("h", heading.strip()))
+        blocks += md_blocks(body)
+    blocks.append(("h", "Algorithm"))
+    blocks += md_blocks(sec["Algorithm"])
+
+    descs = {1: ("valid input", "A student grade calculator that uses every token class: preprocessor "
+                 "lines, keywords, identifiers, decimal / hex / octal / float / character / string constants, "
+                 "operators and special symbols."),
+             2: ("invalid input", "A program seeded with ten lexical errors and one warning, including an "
+                 "identifier that starts with a digit, malformed numbers, bad character constants, an illegal "
+                 "character, an unterminated string and an unterminated comment.")}
+    tests = []
+    for inp in sorted(d.glob("input*.c")):
+        n = int(re.search(r"(\d+)", inp.stem).group(1))
+        kind, desc = descs[n]
+        tests.append({"label": f"Test Case {n} ({kind})", "desc": desc, "in_name": inp.name,
+                      "input": inp.read_text(encoding="utf-8").rstrip("\n"),
+                      "output": (d / f"output{n}.txt").read_text(encoding="utf-8").rstrip("\n")})
+    src = d / "lexer.l"
+    return [{
+        "title": re.sub(r"^EXP-4\s*-\s*", "", readme.splitlines()[0].lstrip("# ").strip()),
+        "kind": "Experiment 4",
+        "ex_no": 4,
+        "aim": aim,
+        "statement": sec["Problem Statement"],
+        "blocks": blocks,
+        "note": None,
+        "src_name": src.name,
+        "exe": src.stem,
+        "libfl": False,
+        "code": src.read_text(encoding="utf-8").rstrip("\n"),
+        "tests": tests,
+        "result": sec["Result"],
+    }]
 
 
 # ---------------------------------------------------------------- theory pages
@@ -189,6 +278,48 @@ ADVANCED_THEORY = [
 ]
 
 
+LEXICAL_THEORY = [
+    ("h", "Role of the lexical analyzer"),
+    ("p", "The lexical analyzer (scanner) is the first phase of a compiler. It reads the source program "
+          "character by character, groups the characters into meaningful sequences called lexemes, and passes "
+          "a token for each lexeme to the parser. On the way it removes white space and comments, keeps track "
+          "of line numbers for error messages, enters identifiers into the symbol table and reports lexical "
+          "errors."),
+    ("code", "source program --> [ lexical analyzer ] --token--> [ parser ] --> ...\n"
+             "                         |      ^\n"
+             "                         v      |   getNextToken()\n"
+             "                     [ symbol table ]"),
+    ("h", "Tokens, patterns and lexemes"),
+    ("table", ["Term", "Meaning"], [
+        ["Token", "A pair <token name, attribute value>, e.g. <id, 3> or <relop, GE>"],
+        ["Pattern", "The rule, written as a regular expression, describing the lexemes of a token"],
+        ["Lexeme", "The actual character sequence in the source that matches a pattern, e.g. count"],
+        ["Attribute", "Extra information for the parser: a symbol-table index, a constant's value, an operator kind"]],
+     False),
+    ("h", "Token classes of C"),
+    ("table", ["Class", "Examples", "Typical pattern"], [
+        ["Keyword", "int, if, while, return", "fixed strings, found by table lookup"],
+        ["Identifier", "total, average, _tmp", "letter_ (letter_ | digit)*"],
+        ["Constant", "100, 0x1F, 017, 3.14, 'A', \"hi\"", "digit+, 0[xX]hex+, digit+ . digit*, quoted text"],
+        ["Operator", "+  ==  &&  +=  ++  ->", "one to three fixed characters"],
+        ["Special symbol", "( ) { } [ ] ; ,", "single fixed characters"]], False),
+    ("h", "Symbol table and lexical errors"),
+    ("p", "The symbol table stores one entry per identifier (name, type, kind, line, uses) so later phases can "
+          "look identifiers up quickly. A lexical error occurs when a prefix of the remaining input matches no "
+          "token pattern, for example an illegal character or an unterminated string. A good scanner reports the "
+          "error with its position and recovers (here, by skipping the bad lexeme), so that all errors are "
+          "reported in a single pass."),
+    ("h", "Environment and procedure"),
+    ("p", "Tools: flex 2.6.4 and gcc 13.3 on Ubuntu 24.04 (WSL). The analyzer takes the program file as an "
+          "argument (or reads standard input) and is tested with a valid and an invalid program:"),
+    ("code", "flex lexer.l                    # generates lex.yy.c\n"
+             "gcc lex.yy.c -o lexer           # compile (yywrap defined: no -lfl)\n"
+             "./lexer input1.c                # test case 1: valid program\n"
+             "./lexer input2.c                # test case 2: program with lexical errors\n"
+             "./run_all.sh                    # build and write output1.txt / output2.txt"),
+]
+
+
 RECORDS = {
     "lex-lab": {
         "loader": load_lex_lab,
@@ -211,6 +342,17 @@ RECORDS = {
         "theory": ADVANCED_THEORY,
         "doc_title": "Compiler Design Laboratory - LEX Assessment Part II",
         "date": "04/12/2026",
+    },
+    "exp4": {
+        "loader": load_exp4,
+        "file": "EXP4_Lexical_Analyzer_Record",
+        "subtitle": "Experiment 4: Lexical Analyzer using Lex",
+        "subtitle2": "Token Classification, Symbol Table and Lexical Error Detection",
+        "theory_title": "LEXICAL ANALYSIS",
+        "theory_index": "Lexical Analysis (Theory)",
+        "theory": LEXICAL_THEORY,
+        "doc_title": "Compiler Design Laboratory - EXP-4 Lexical Analyzer",
+        "date": None,
     },
 }
 

@@ -252,7 +252,7 @@ def index_page(doc, exps, cfg):
     doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
     para(doc, "INDEX", 20, True, WD_ALIGN_PARAGRAPH.CENTER, MAROON, after=14)
     entries = [(cfg["theory_index"], "bm_theory", None)] + [
-        (f"{e['kind']}: {e['title']}", f"bm_exp{i}", i) for i, e in enumerate(exps, 1)]
+        (f"{e['kind']}: {e['title']}", f"bm_exp{i}", e.get("ex_no", i)) for i, e in enumerate(exps, 1)]
     headers = ["S.No", "Date", "Name of the Experiment", "Page No", "Signature"]
     widths = [1.3, 2.4, 8.6, 1.8, 2.7]
     t = doc.add_table(rows=1 + len(entries), cols=5)
@@ -319,9 +319,23 @@ def render_blocks(doc, blocks):
         elif b[0] == "code":
             code_block(doc, b[1], size=10)
         elif b[0] == "table":
-            headers, rows = b[1], b[2]
-            widths = [3.8, 12.7] if len(headers) == 2 else [5.0, 4.6, 6.9]
-            simple_table(doc, headers, rows, widths, code_first_col=len(headers) == 2)
+            headers, rows = [plain(h) for h in b[1]], b[2]
+            widths = [3.8, 12.7] if len(headers) == 2 else [4.2, 5.0, 7.3]
+            code_first = b[3] if len(b) > 3 else len(headers) == 2
+            simple_table(doc, headers, rows, widths, code_first_col=code_first)
+        elif b[0] == "ol":
+            for n, (item, subs) in enumerate(b[1], 1):
+                p = para(doc, "", 11.5, after=2)
+                p.paragraph_format.left_indent = Cm(0.7)
+                p.paragraph_format.first_line_indent = Cm(-0.6)
+                p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+                r = p.add_run(f"{n}.  {plain(item)}"); r.font.size = Pt(11.5)
+                for s in subs:
+                    sp = para(doc, "", 11, after=1)
+                    sp.paragraph_format.left_indent = Cm(1.4)
+                    sp.paragraph_format.first_line_indent = Cm(-0.4)
+                    sp.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+                    r = sp.add_run(f"•  {plain(s)}"); r.font.size = Pt(11)
 
 
 def theory_page(doc, cfg):
@@ -342,7 +356,7 @@ def experiment_pages(doc, exps, cfg):
         left.width, right.width = Cm(11.5), Cm(5.0)
         shade(left, "F2DCE3"); shade(right, "F2DCE3")
         p = left.paragraphs[0]
-        r = p.add_run(f"Ex. No: {i}"); r.bold = True; r.font.size = Pt(12)
+        r = p.add_run(f"Ex. No: {e.get('ex_no', i)}"); r.bold = True; r.font.size = Pt(12)
         r = p.add_run(f"      ({e['kind']})"); r.italic = True; r.font.size = Pt(10.5)
         r = right.paragraphs[0].add_run(f"Date: {cfg.get('date') or '____________'}"); r.bold = True; r.font.size = Pt(12)
         p = para(doc, e["title"].upper(), 15, True, WD_ALIGN_PARAGRAPH.CENTER, MAROON, before=10, after=2)
@@ -355,6 +369,8 @@ def experiment_pages(doc, exps, cfg):
         if e.get("statement"):
             section_heading(doc, "Problem Statement")
             para(doc, plain(e["statement"]), 12, after=4).alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        if e.get("blocks"):
+            render_blocks(doc, e["blocks"])
         if e.get("regex"):
             section_heading(doc, "Regular Expressions and Major Rules")
             simple_table(doc, ["Pattern", "Purpose"], e["regex"], [7.6, 8.9])
@@ -380,7 +396,10 @@ def experiment_pages(doc, exps, cfg):
                 para(doc, plain(tc["desc"]), 11, italic=True, after=4).alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
             code_block(doc, tc["input"], fill="FFFFFF")
             section_heading(doc, "Output" if len(e["tests"]) == 1 else f"Output: {tc['label'].split(' (')[0]}")
-            code_block(doc, f"$ ./{e['exe']} < {tc['in_name']}\n" + tc["output"], fill="1E1E1E", size=9)
+            # shrink the font just enough that the widest output line fits (Consolas: 0.55 em per char)
+            widest = max(len(l) for l in tc["output"].splitlines())
+            fs = max(6.5, min(9.0, int(2 * 440 / (widest * 0.55)) / 2))
+            code_block(doc, f"$ ./{e['exe']} < {tc['in_name']}\n" + tc["output"], fill="1E1E1E", size=fs)
 
         if e["note"]:
             p = para(doc, "", 11, after=4)

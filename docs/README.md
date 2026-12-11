@@ -6,8 +6,10 @@
 | [Compiler_Design_Lab_Record.docx](Compiler_Design_Lab_Record.docx) | Editable Word version of the same record |
 | [LEX_Assessment_Part_II_Record.pdf](LEX_Assessment_Part_II_Record.pdf) | LEX Assessment Part II (advanced): theory, and the 5 problems with regex tables, design, code and both test cases |
 | [LEX_Assessment_Part_II_Record.docx](LEX_Assessment_Part_II_Record.docx) | Editable Word version of the assessment record |
+| [EXP4_Lexical_Analyzer_Record.pdf](EXP4_Lexical_Analyzer_Record.pdf) | EXP-4 Lexical Analyzer: theory of lexical analysis, design tables, algorithm, code and both test cases |
+| [EXP4_Lexical_Analyzer_Record.docx](EXP4_Lexical_Analyzer_Record.docx) | Editable Word version of the EXP-4 record |
 
-They are generated from the experiment folders in [`../lex-lab`](../lex-lab) and [`../EXP-3`](../EXP-3) (README, `.l` source, input and output files), so they always match the code and the recorded outputs.
+They are generated from the experiment folders in [`../lex-lab`](../lex-lab), [`../EXP-3`](../EXP-3) and [`../EXP-4`](../EXP-4) (README, `.l` source, input and output files), so they always match the code and the recorded outputs.
 
 ## Rebuilding after adding or changing an experiment
 
@@ -15,7 +17,7 @@ They are generated from the experiment folders in [`../lex-lab`](../lex-lab) and
 pip install python-docx pymupdf
 python docs/build_record.py          # Word versions of both records
 python docs/build_pdf.py             # PDF versions (needs Chrome or Edge)
-python docs/build_pdf.py exp3        # only one record: lex-lab or exp3
+python docs/build_pdf.py exp4        # only one record: lex-lab, exp3 or exp4
 ```
 
 Student details (name, roll number, academic year) and the per-record titles are set in `docs/record_content.py`.

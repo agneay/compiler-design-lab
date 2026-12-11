@@ -15,6 +15,7 @@ More experiments (for example Yacc/Bison parsers) can be added as new top-level 
 **Records for submission** (see [`docs/`](docs/) to regenerate them):
 - Lex lab: [`docs/Compiler_Design_Lab_Record.pdf`](docs/Compiler_Design_Lab_Record.pdf) (editable [`.docx`](docs/Compiler_Design_Lab_Record.docx))
 - LEX Assessment Part II: [`docs/LEX_Assessment_Part_II_Record.pdf`](docs/LEX_Assessment_Part_II_Record.pdf) (editable [`.docx`](docs/LEX_Assessment_Part_II_Record.docx))
+- EXP-4 Lexical Analyzer: [`docs/EXP4_Lexical_Analyzer_Record.pdf`](docs/EXP4_Lexical_Analyzer_Record.pdf) (editable [`.docx`](docs/EXP4_Lexical_Analyzer_Record.docx))
 
 ## Setup (Ubuntu / WSL)
 

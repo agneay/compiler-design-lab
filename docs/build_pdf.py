@@ -93,6 +93,10 @@ table.grid th, table.grid td { border: 1px solid #808080; padding: 4pt 7pt; vert
 table.grid tr { break-inside: avoid; }
 table.grid td.pat { font-size: 9pt; word-break: break-word; width: 46%; }
 table.grid td.pat code { font-size: 9pt; }
+table.grid td code { font-size: 9.5pt; word-break: break-word; }
+ol.steps { margin: 0 0 6pt; padding-left: 18pt; font-size: 11.5pt; }
+ol.steps li { margin-bottom: 3pt; text-align: justify; }
+ol.steps ul { margin: 2pt 0 0; padding-left: 16pt; }
 """
 
 
@@ -121,13 +125,19 @@ def render_blocks(blocks):
         elif b[0] == "code":
             out.append(f'<pre class="small">{esc(b[1])}</pre>')
         elif b[0] == "table":
-            first_code = len(b[1]) == 2
-            out.append('<table class="grid"><tr>' + "".join(f"<th>{esc(h)}</th>" for h in b[1]) + "</tr>")
+            first_code = b[3] if len(b) > 3 else len(b[1]) == 2
+            out.append('<table class="grid"><tr>' + "".join(f"<th>{inline(h)}</th>" for h in b[1]) + "</tr>")
             for row in b[2]:
                 cells = [f"<td><code>{esc(c)}</code></td>" if (j == 0 and first_code) else f"<td>{inline(c)}</td>"
                          for j, c in enumerate(row)]
                 out.append("<tr>" + "".join(cells) + "</tr>")
             out.append("</table>")
+        elif b[0] == "ol":
+            out.append('<ol class="steps">')
+            for item, subs in b[1]:
+                sub = "".join(f"<li>{inline(s)}</li>" for s in subs)
+                out.append(f"<li>{inline(item)}" + (f"<ul>{sub}</ul>" if sub else "") + "</li>")
+            out.append("</ol>")
     return "\n".join(out)
 
 
@@ -173,7 +183,8 @@ during the academic year <b>{s['Academic Year']}</b>.</p>
 </section>""")
 
     rows = [("-", cfg["theory_index"], pages.get("theory", ""))]
-    rows += [(str(i), f"{e['kind']}: {e['title']}", pages.get(i, "")) for i, e in enumerate(exps, 1)]
+    rows += [(str(n), f"{e['kind']}: {e['title']}", pages.get(n, ""))
+             for n, e in ((e.get("ex_no", i), e) for i, e in enumerate(exps, 1))]
     out.append('<section class="page"><h1 class="index">INDEX</h1><table class="index"><tr>'
                '<th style="width:1.3cm">S.No</th><th style="width:2.5cm">Date</th><th>Name of the Experiment</th>'
                '<th style="width:1.8cm">Page No</th><th style="width:2.8cm">Signature</th></tr>')
@@ -186,12 +197,15 @@ during the academic year <b>{s['Academic Year']}</b>.</p>
                f'{render_blocks(cfg["theory"])}</section>')
 
     for i, e in enumerate(exps, 1):
+        i = e.get("ex_no", i)
         parts = [f"""<section class="page">
 <div class="exhead"><span>Ex. No: {i}<span class="kind">({e['kind']})</span></span><span>Date: {cfg.get('date') or '______________'}</span></div>
 <h1 class="title">{esc(e['title'].upper())}</h1><div class="rule"></div>
 <h3>Aim</h3><p>{inline(e['aim'])}</p>"""]
         if e.get("statement"):
             parts.append(f"<h3>Problem Statement</h3><p>{inline(e['statement'])}</p>")
+        if e.get("blocks"):
+            parts.append(render_blocks(e["blocks"]))
         if e.get("regex"):
             parts.append('<h3>Regular Expressions and Major Rules</h3><table class="grid"><tr><th>Pattern</th><th>Purpose</th></tr>')
             parts += [f'<tr><td class="pat">{inline(p)}</td><td>{inline(m)}</td></tr>' for p, m in e["regex"]]
@@ -211,7 +225,10 @@ during the academic year <b>{s['Academic Year']}</b>.</p>
             parts.append(f'<pre class="small input">{esc(tc["input"])}</pre>')
             out_label = "Output" if len(e["tests"]) == 1 else "Output: " + tc["label"].split(" (")[0]
             cls = "output small" if tc["output"].count("\n") < 45 else "output"
-            parts.append(f'<h3>{out_label}</h3><pre class="{cls}"><span class="prompt">$ ./{e["exe"]} &lt; {tc["in_name"]}</span>\n'
+            # shrink the font just enough that the widest output line fits (Consolas: 0.55 em per char)
+            widest = max(len(l) for l in tc["output"].splitlines())
+            fs = max(6.5, min(9.0, 440 / (widest * 0.55)))
+            parts.append(f'<h3>{out_label}</h3><pre class="{cls}" style="font-size:{fs:.2f}pt"><span class="prompt">$ ./{e["exe"]} &lt; {tc["in_name"]}</span>\n'
                          f'{esc(tc["output"])}</pre>')
         if e["note"]:
             parts.append(f'<p class="desc"><b>Note:</b> {inline(e["note"])}</p>')
