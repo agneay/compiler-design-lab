@@ -1,10 +1,10 @@
 """Build the submission-ready lab records (DOCX) from the repo.
 
     python docs/build_record.py            # every record
-    python docs/build_record.py exp3       # only the LEX Assessment Part II record
+    python docs/build_record.py exp3       # only the EXP-3 lexical analyzer record
 
-Records are defined in record_content.py: lex-lab -> Compiler_Design_Lab_Record.docx,
-exp3 -> LEX_Assessment_Part_II_Record.docx. Content comes from each experiment's
+Records are defined in record_content.py: exp2.1 -> Compiler_Design_Lab_Record.docx,
+exp2.2 -> LEX_Assessment_Part_II_Record.docx, exp3 -> EXP3_Lexical_Analyzer_Record.docx. Content comes from each experiment's
 README.md, Lex source and input / output files.
 The index page numbers are Word fields; Word offers to fill them in when the file
 is opened (or press Ctrl+A, F9). The print-ready PDFs come from docs/build_pdf.py.

@@ -1,4 +1,4 @@
-# Lex Laboratory: Introduction to Lex (Lexical Analyzer)
+# EXP-2.1 - Lex Laboratory: Introduction to Lex (Lexical Analyzer)
 
 **Aim:** To study the Lex tool and develop Lex programs for identifying and processing different patterns of input using regular expressions.
 

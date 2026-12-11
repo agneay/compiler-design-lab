@@ -1,5 +1,10 @@
 /*
- * EXP-4 : Lexical Analyzer for a C-like language using Lex (Flex)
+ * EXP-3 : Lexical Analyzer for a C-like language using Lex (Flex)
+ *
+ * Name    : Agneay B Nair
+ * Roll No : CH.SC.U4CSE24102
+ * Course  : 23CSE314 - Compiler Design Laboratory
+ * Date    : 11/12/2026
  *
  * Reads a source program and produces
  *   1. a token stream  : line:col, token class, lexeme, attribute
@@ -24,6 +29,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+/* ---------------- author details (printed in the output) ---------------- */
+#define STUDENT_NAME "Agneay B Nair"
+#define ROLL_NO      "CH.SC.U4CSE24102"
 
 /* ---------------- position tracking ---------------- */
 int line = 1, col = 1;          /* position of the next unread character */
@@ -375,6 +384,13 @@ int main(int argc, char *argv[])
         if (!yyin) { perror(argv[1]); return 1; }
     }
 
+    printf("==========================================================================================\n");
+    printf(" EXP-3 : LEXICAL ANALYZER USING LEX\n");
+    printf(" Name   : %s\n", STUDENT_NAME);
+    printf(" Roll No: %s\n", ROLL_NO);
+    printf(" Input  : %s\n", argc > 1 ? argv[1] : "(standard input)");
+    printf("==========================================================================================\n");
+
     printf("\n                         LEXICAL ANALYSIS : TOKEN STREAM\n");
     line_sep();
     printf("| %-7s | %-14s | %-22s | %-36s |\n", "Pos", "Token Class", "Lexeme", "Attribute");
@@ -428,6 +444,11 @@ int main(int argc, char *argv[])
     printf("  %-15s %4d\n", "Comments", comments);
     printf("  %-15s %4d\n", "Errors", nerr);
     printf("  %-15s %4d\n", "Warnings", nwarn);
+
+    printf("\n==========================================================================================\n");
+    printf(" Lexical analysis by %s (%s) - %s\n", STUDENT_NAME, ROLL_NO,
+           nerr ? "lexical errors found" : "completed successfully");
+    printf("==========================================================================================\n");
     return nerr ? 1 : 0;
 }
 

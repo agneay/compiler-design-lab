@@ -89,7 +89,7 @@ def plain(text):
 
 # ---------------------------------------------------------------- loaders
 def load_lex_lab():
-    lab = ROOT / "lex-lab"
+    lab = ROOT / "EXP-2.1"
     folders = sorted((lab / "00-examples").iterdir()) + sorted(
         p for p in lab.iterdir() if p.is_dir() and re.match(r"\d\d-", p.name) and p.name != "00-examples")
     exps = []
@@ -116,8 +116,8 @@ def load_lex_lab():
     return exps
 
 
-def load_exp3():
-    base = ROOT / "EXP-3"
+def load_exp22():
+    base = ROOT / "EXP-2.2"
     exps = []
     for d in sorted(p for p in base.iterdir() if p.is_dir() and re.match(r"\d\d-", p.name)):
         readme = (d / "README.md").read_text(encoding="utf-8")
@@ -154,8 +154,8 @@ def load_exp3():
     return exps
 
 
-def load_exp4():
-    d = ROOT / "EXP-4"
+def load_exp3_lexer():
+    d = ROOT / "EXP-3"
     readme = (d / "README.md").read_text(encoding="utf-8")
     sec = md_sections(readme)
 
@@ -187,9 +187,9 @@ def load_exp4():
                       "output": (d / f"output{n}.txt").read_text(encoding="utf-8").rstrip("\n")})
     src = d / "lexer.l"
     return [{
-        "title": re.sub(r"^EXP-4\s*-\s*", "", readme.splitlines()[0].lstrip("# ").strip()),
-        "kind": "Experiment 4",
-        "ex_no": 4,
+        "title": re.sub(r"^EXP-3\s*-\s*", "", readme.splitlines()[0].lstrip("# ").strip()),
+        "kind": "Experiment 3",
+        "ex_no": 3,
         "aim": aim,
         "statement": sec["Problem Statement"],
         "blocks": blocks,
@@ -321,7 +321,7 @@ LEXICAL_THEORY = [
 
 
 RECORDS = {
-    "lex-lab": {
+    "exp2.1": {
         "loader": load_lex_lab,
         "file": "Compiler_Design_Lab_Record",
         "subtitle": "Lexical Analysis using Lex (Flex)",
@@ -332,8 +332,8 @@ RECORDS = {
         "doc_title": "Compiler Design Laboratory - Lab Record",
         "date": None,
     },
-    "exp3": {
-        "loader": load_exp3,
+    "exp2.2": {
+        "loader": load_exp22,
         "file": "LEX_Assessment_Part_II_Record",
         "subtitle": "LEX Programs Practice and Assessment - Part II",
         "subtitle2": "Advanced Level: Five Programming Problems",
@@ -343,16 +343,16 @@ RECORDS = {
         "doc_title": "Compiler Design Laboratory - LEX Assessment Part II",
         "date": "04/12/2026",
     },
-    "exp4": {
-        "loader": load_exp4,
-        "file": "EXP4_Lexical_Analyzer_Record",
-        "subtitle": "Experiment 4: Lexical Analyzer using Lex",
+    "exp3": {
+        "loader": load_exp3_lexer,
+        "file": "EXP3_Lexical_Analyzer_Record",
+        "subtitle": "Experiment 3: Lexical Analyzer using Lex",
         "subtitle2": "Token Classification, Symbol Table and Lexical Error Detection",
         "theory_title": "LEXICAL ANALYSIS",
         "theory_index": "Lexical Analysis (Theory)",
         "theory": LEXICAL_THEORY,
-        "doc_title": "Compiler Design Laboratory - EXP-4 Lexical Analyzer",
-        "date": None,
+        "doc_title": "Compiler Design Laboratory - EXP-3 Lexical Analyzer",
+        "date": "11/12/2026",
     },
 }
 

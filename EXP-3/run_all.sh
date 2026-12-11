@@ -1,24 +1,19 @@
 #!/usr/bin/env bash
-# Build every Lex program in EXP-3 and run it on each test input,
-# saving input1.txt -> output1.txt, input2.txt -> output2.txt, ...
+# Build the lexical analyzer and run it on every test program,
+# saving input1.c -> output1.txt, input2.c -> output2.txt, ...
 # Usage (Ubuntu / WSL):  ./run_all.sh
 set -e
 cd "$(dirname "$0")"
 
-for l in $(find . -name '*.l' | sort); do
-    dir=$(dirname "$l")
-    src=$(basename "$l")
-    exe="${src%.l}"
-    echo "=== $dir/$src ==="
-    (
-        cd "$dir"
-        flex -o lex.yy.c "$src"
-        gcc lex.yy.c -o "$exe"
-        for in in input*.txt; do
-            out="output${in#input}"
-            ./"$exe" < "$in" > "$out"
-            echo "  $in -> $out"
-        done
-        rm -f lex.yy.c "$exe"
-    )
+flex -o lex.yy.c lexer.l
+gcc -Wall lex.yy.c -o lexer
+
+for in in input*.c; do
+    n="${in#input}"; n="${n%.c}"
+    out="output$n.txt"
+    status=0
+    ./lexer "$in" > "$out" || status=$?
+    echo "$in -> $out  (exit status $status: $( [ $status -eq 0 ] && echo 'no lexical errors' || echo 'lexical errors found'))"
 done
+
+rm -f lex.yy.c lexer

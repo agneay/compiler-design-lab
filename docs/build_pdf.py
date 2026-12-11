@@ -7,7 +7,7 @@ course) and footer (name, roll no, page number, restarting at 1 after the front
 matter). Each record is printed twice so the index shows the real page numbers.
 
     python docs/build_pdf.py            # every record
-    python docs/build_pdf.py exp3       # only the LEX Assessment Part II record
+    python docs/build_pdf.py exp3       # only the EXP-3 lexical analyzer record
 """
 import html
 import re
