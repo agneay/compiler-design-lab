@@ -8,6 +8,9 @@ matter). Each record is printed twice so the index shows the real page numbers.
 
     python docs/build_pdf.py            # every record
     python docs/build_pdf.py exp3       # only the EXP-3 lexical analyzer record
+    python docs/build_pdf.py exp3 --variants
+        # the EXP-3 record in four versions: the original, with screenshots,
+        # classic theme, classic theme with screenshots (the original is not rebuilt)
 """
 import html
 import re
@@ -94,9 +97,49 @@ table.grid tr { break-inside: avoid; }
 table.grid td.pat { font-size: 9pt; word-break: break-word; width: 46%; }
 table.grid td.pat code { font-size: 9pt; }
 table.grid td code { font-size: 9.5pt; word-break: break-word; }
+
+/* output screenshots */
+.shots { break-before: page; }
+.fig { text-align: center; break-inside: avoid; margin: 6pt 0 14pt; }
+.fig img { max-width: 100%; max-height: 10.4cm; border: 1px solid #9a9a9a; }
+.fig .cap { font-style: italic; font-size: 11pt; margin-top: 4pt; text-align: center; }
+h4.group { font-size: 12pt; margin: 10pt 0 6pt; break-after: avoid; }
 ol.steps { margin: 0 0 6pt; padding-left: 18pt; font-size: 11.5pt; }
 ol.steps li { margin-bottom: 3pt; text-align: justify; }
 ol.steps ul { margin: 2pt 0 0; padding-left: 16pt; }
+"""
+
+
+# "classic" theme: plain black-and-white record (Cambria headings, underlined titles,
+# single black page border, centred page number), modelled on a classmate's record.
+CLASSIC_CSS = """
+@page { margin: 2.0cm 2.0cm 2.3cm 2.5cm; }
+body { font-family: 'Times New Roman', Times, serif; color: #000; }
+.maroon, .cover .school, .cover .course, .cover .uni { color: #000 !important; }
+.rule { display: none; }
+h1.title, h1.index, .cert h2 { font-family: Cambria, Georgia, serif; color: #000; text-decoration: underline;
+                               letter-spacing: 0; }
+h1.title { font-size: 16pt; margin-top: 14pt; margin-bottom: 10pt; }
+h3 { font-family: Cambria, Georgia, serif; color: #000; font-size: 14pt; text-transform: none;
+     letter-spacing: 0; text-decoration: underline; margin: 14pt 0 5pt; }
+h4.group { font-family: Cambria, Georgia, serif; }
+.exhead { background: none; border: none; border-bottom: 1px solid #000; padding: 0 0 4pt; }
+pre { background: #fff; border: 1px solid #000; }
+pre.output { background: #f2f2f2; color: #000; border: 1px solid #000; }
+pre.output .prompt { color: #000; font-weight: bold; }
+table.grid th { background: #e6e6e6; }
+table.grid th, table.grid td { border-color: #000; }
+table.index th { background: #fff; color: #000; border: 1px solid #000; font-family: Cambria, Georgia, serif; }
+table.index td { border-color: #000; }
+.fig img { border: 1px solid #000; }
+.ccover { text-align: center; font-family: Cambria, Georgia, serif; font-weight: bold; padding-top: 1.6cm; }
+.ccover .logo { width: 12cm; margin-bottom: 34pt; }
+.ccover .l1 { font-size: 17pt; }
+.ccover .l2 { font-size: 13pt; margin-top: 4pt; }
+.ccover .l3 { font-size: 14pt; margin-top: 70pt; }
+.ccover .l4 { font-size: 14pt; margin-top: 4pt; }
+.ccover .l5 { font-size: 12pt; font-weight: normal; font-style: italic; margin-top: 10pt; }
+.ccover .who { margin-top: 90pt; font-size: 13pt; line-height: 2.1; }
 """
 
 
@@ -141,14 +184,40 @@ def render_blocks(blocks):
     return "\n".join(out)
 
 
-def build_html(cfg, exps, pages):
+def screenshots_html(cfg, shots):
+    """Captioned figures, one group heading per set; shots maps file name -> prepared image path."""
+    out, n = ['<div class="shots"><h3>Output Screenshots</h3>'], 0
+    for heading, figs in cfg["screenshots"]:
+        out.append(f'<h4 class="group">{esc(heading)}</h4>')
+        for fname, caption in figs:
+            n += 1
+            out.append(f'<div class="fig"><img src="{shots[fname].as_uri()}">'
+                       f'<div class="cap">Fig. {n}: {esc(caption)}</div></div>')
+    out.append("</div>")
+    return "\n".join(out)
+
+
+def build_html(cfg, exps, pages, theme="amrita", shots=None):
     logo = LOGO.as_uri()
     s = STUDENT
+    css = CSS + (CLASSIC_CSS if theme == "classic" else "")
     out = [f"<!doctype html><html><head><meta charset='utf-8'><title>{esc(cfg['doc_title'])}</title>"
-           f"<style>{CSS}</style></head><body>"]
+           f"<style>{css}</style></head><body>"]
 
     sub2 = f'<div class="topic2">{esc(cfg["subtitle2"])}</div>' if cfg["subtitle2"] else ""
-    out.append(f"""<section class="page cover">
+    if theme == "classic":
+        out.append(f"""<section class="page ccover">
+<img class="logo" src="{logo}">
+<div class="l1">AMRITA VISHWA VIDYAPEETHAM</div>
+<div class="l2">AMRITA SCHOOL OF COMPUTING, CHENNAI</div>
+<div class="l3">23CSE314 &ndash; COMPILER DESIGN</div>
+<div class="l4">LAB RECORD</div>
+<div class="l5">{esc(cfg['subtitle'])}</div>
+<div class="who">NAME : {s['Name'].upper()}<br>ROLL NUMBER : {s['Roll No']}<br>
+COURSE CODE : 23CSE314<br>ACADEMIC YEAR : {s['Academic Year']}</div>
+</section>""")
+    else:
+        out.append(f"""<section class="page cover">
 <img class="logo" src="{logo}">
 <div class="school">AMRITA SCHOOL OF COMPUTING</div>
 <div class="campus">CHENNAI CAMPUS</div>
@@ -232,6 +301,8 @@ during the academic year <b>{s['Academic Year']}</b>.</p>
                          f'{esc(tc["output"])}</pre>')
         if e["note"]:
             parts.append(f'<p class="desc"><b>Note:</b> {inline(e["note"])}</p>')
+        if shots:
+            parts.append(screenshots_html(cfg, shots))
         parts.append(f"<h3>Result</h3><p>{inline(result_text(e))}</p></section>")
         out.append("\n".join(parts))
     out.append("</body></html>")
@@ -266,12 +337,20 @@ def find_pages(pdf_path, cfg):
     return pages
 
 
-def decorate(src_pdf, dst_pdf, cfg):
+def decorate(src_pdf, dst_pdf, cfg, theme="amrita"):
     doc = pymupdf.open(src_pdf)
     maroon, grey = (0.639, 0.086, 0.247), (0.55, 0.55, 0.55)
     cm = 72 / 2.54
     for idx, page in enumerate(doc):
         r = page.rect
+        if theme == "classic":                                   # single black border, centred "Page N"
+            inset = 0.9 * cm
+            page.draw_rect(pymupdf.Rect(inset, inset, r.width - inset, r.height - inset), color=(0, 0, 0), width=0.8)
+            if idx >= FRONT_PAGES:
+                label = f"Page {idx - FRONT_PAGES + 1}"
+                w = pymupdf.get_text_length(label, fontname="tiro", fontsize=11)
+                page.insert_text(((r.width - w) / 2, r.height - 1.35 * cm), label, fontname="tiro", fontsize=11)
+            continue
         for inset, width in ((0.8 * cm, 1.4), (0.8 * cm + 3, 0.6)):          # double page border
             page.draw_rect(pymupdf.Rect(inset, inset, r.width - inset, r.height - inset), color=maroon, width=width)
         if idx < FRONT_PAGES:
@@ -293,24 +372,61 @@ def decorate(src_pdf, dst_pdf, cfg):
     doc.save(dst_pdf, garbage=3, deflate=True)
 
 
-def build(name):
+def prepare_shots(cfg, work):
+    """Crop the Windows taskbar off each screenshot and shrink it to a print-size JPEG."""
+    from PIL import Image
+    out = {}
+    for _, figs in cfg["screenshots"]:
+        for fname, _ in figs:
+            img = Image.open(cfg["screenshots_dir"] / fname).convert("RGB")
+            w, h = img.size
+            img = img.crop((0, 0, w, round(h * 0.938)))           # taskbar is the bottom ~6% of the screen
+            # trim the empty dark area right of the terminal text (scroll bar and title bar ignored)
+            body = img.crop((0, round(h * 0.07), round(w * 0.97), img.height)).convert("L")
+            bbox = body.point(lambda v: 255 if v > 90 else 0).getbbox()
+            if bbox and bbox[2] < w * 0.9:
+                img = img.crop((0, 0, min(w, bbox[2] + round(w * 0.02)), img.height))
+                w = img.width
+            img = img.resize((1700, round(img.height * 1700 / w)), Image.LANCZOS)
+            dst = work / f"shot{len(out):02d}.jpg"
+            img.save(dst, quality=88)
+            out[fname] = dst
+    return out
+
+
+VARIANTS = {                       # file-name suffix -> (theme, with screenshots)
+    "": ("amrita", False),
+    "_with_Screenshots": ("amrita", True),
+    "_Classic": ("classic", False),
+    "_Classic_with_Screenshots": ("classic", True),
+}
+
+
+def build(name, suffix=""):
     cfg = RECORDS[name]
+    theme, with_shots = VARIANTS[suffix]
     exps = cfg["loader"]()
-    out_pdf = ROOT / "docs" / f"{cfg['file']}.pdf"
+    out_pdf = ROOT / "docs" / f"{cfg['file']}{suffix}.pdf"
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         raw = work / "raw.pdf"
-        print_pdf(build_html(cfg, exps, {}), raw, work)      # pass 1: where each experiment lands
+        shots = prepare_shots(cfg, work) if with_shots else None
+        print_pdf(build_html(cfg, exps, {}, theme, shots), raw, work)      # pass 1: where each experiment lands
         pages = find_pages(raw, cfg)
-        print_pdf(build_html(cfg, exps, pages), raw, work)   # pass 2: index with real page numbers
+        print_pdf(build_html(cfg, exps, pages, theme, shots), raw, work)   # pass 2: index with real page numbers
         assert find_pages(raw, cfg) == pages, "pagination changed between passes"
-        decorate(raw, out_pdf, cfg)
+        decorate(raw, out_pdf, cfg, theme)
     print(f"Wrote {out_pdf.relative_to(ROOT)} ({pymupdf.open(out_pdf).page_count} pages); index pages: {pages}")
 
 
 def main():
+    variants = "--variants" in sys.argv
     for name in selected_records(sys.argv):
-        build(name)
+        if variants and not RECORDS[name].get("screenshots"):
+            sys.exit(f"record '{name}' has no screenshots configured")
+        # with --variants the plain original is left exactly as it is
+        for suffix in ([s for s in VARIANTS if s] if variants else [""]):
+            build(name, suffix)
 
 
 if __name__ == "__main__":
