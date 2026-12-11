@@ -1,0 +1,121 @@
+
+                         LEXICAL ANALYSIS : TOKEN STREAM
++---------+----------------+------------------------+--------------------------------------+
+| Pos     | Token Class    | Lexeme                 | Attribute                            |
++---------+----------------+------------------------+--------------------------------------+
+| 1:1     | PREPROCESSOR   | #include               | directive                            |
+| 1:10    | PREPROCESSOR   | <stdio.h>              | header file (system)                 |
+| 3:1     | KEYWORD        | int                    | data type                            |
+| 3:5     | IDENTIFIER     | main                   | symtab[0] (function)                 |
+| 3:9     | SPECIAL SYMBOL | (                      | left parenthesis                     |
+| 3:10    | SPECIAL SYMBOL | )                      | right parenthesis                    |
+| 4:1     | SPECIAL SYMBOL | {                      | left brace (block start)             |
+| 5:5     | KEYWORD        | int                    | data type                            |
+| 5:9     | ** ERROR **    | 2total                 | identifier cannot start with a digit |
+| 5:16    | OPERATOR       | =                      | assignment                           |
+| 5:18    | CONSTANT       | 10                     | integer (decimal) = 10               |
+| 5:20    | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 6:5     | KEYWORD        | int                    | data type                            |
+| 6:9     | IDENTIFIER     | code                   | symtab[1]                            |
+| 6:14    | OPERATOR       | =                      | assignment                           |
+| 6:16    | ** ERROR **    | 089                    | invalid digit in octal constant      |
+| 6:19    | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 7:5     | KEYWORD        | float                  | data type                            |
+| 7:11    | IDENTIFIER     | rate                   | symtab[2]                            |
+| 7:16    | OPERATOR       | =                      | assignment                           |
+| 7:18    | ** ERROR **    | 3.14.15                | too many decimal points              |
+| 7:25    | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 8:5     | KEYWORD        | double                 | data type                            |
+| 8:12    | IDENTIFIER     | big                    | symtab[3]                            |
+| 8:16    | OPERATOR       | =                      | assignment                           |
+| 8:18    | ** ERROR **    | 2.5xyz                 | invalid suffix on float constant     |
+| 8:24    | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 9:5     | KEYWORD        | int                    | data type                            |
+| 9:9     | IDENTIFIER     | mask                   | symtab[4]                            |
+| 9:14    | OPERATOR       | =                      | assignment                           |
+| 9:16    | ** ERROR **    | 0x                     | hex constant has no digits           |
+| 9:18    | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 10:5    | KEYWORD        | char                   | data type                            |
+| 10:10   | IDENTIFIER     | c                      | symtab[5]                            |
+| 10:12   | OPERATOR       | =                      | assignment                           |
+| 10:14   | ** ERROR **    | 'ab'                   | multi-character constant             |
+| 10:18   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 11:5    | KEYWORD        | char                   | data type                            |
+| 11:10   | IDENTIFIER     | empty                  | symtab[6]                            |
+| 11:16   | OPERATOR       | =                      | assignment                           |
+| 11:18   | ** ERROR **    | ''                     | empty character constant             |
+| 11:20   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 12:5    | KEYWORD        | int                    | data type                            |
+| 12:9    | IDENTIFIER     | this_identifier_nam... | symtab[7]                            |
+| 12:54   | OPERATOR       | =                      | assignment                           |
+| 12:56   | CONSTANT       | 1                      | integer (decimal) = 1                |
+| 12:57   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 13:5    | KEYWORD        | int                    | data type                            |
+| 13:9    | IDENTIFIER     | price                  | symtab[8]                            |
+| 13:15   | OPERATOR       | =                      | assignment                           |
+| 13:17   | CONSTANT       | 25                     | integer (decimal) = 25               |
+| 13:20   | ** ERROR **    | @                      | illegal character                    |
+| 13:22   | CONSTANT       | 3                      | integer (decimal) = 3                |
+| 13:23   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 14:5    | IDENTIFIER     | printf                 | symtab[9] (function)                 |
+| 14:11   | SPECIAL SYMBOL | (                      | left parenthesis                     |
+| 14:12   | ** ERROR **    | "Unclosed string);     | unterminated string literal          |
+| 15:5    | KEYWORD        | return                 | control flow                         |
+| 15:12   | CONSTANT       | 0                      | integer (decimal) = 0                |
+| 15:13   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 16:1    | SPECIAL SYMBOL | }                      | right brace (block end)              |
++---------+----------------+------------------------+--------------------------------------+
+
+SYMBOL TABLE (10 identifiers)
++-----+----------------------+----------------+----------+------------+------+
+| #   | Name                 | Type           | Kind     | First line | Uses |
++-----+----------------------+----------------+----------+------------+------+
+|   0 | main                 | int            | function |          3 |    1 |
+|   1 | code                 | int            | variable |          6 |    1 |
+|   2 | rate                 | float          | variable |          7 |    1 |
+|   3 | big                  | double         | variable |          8 |    1 |
+|   4 | mask                 | int            | variable |          9 |    1 |
+|   5 | c                    | char           | variable |         10 |    1 |
+|   6 | empty                | char           | variable |         11 |    1 |
+|   7 | this_identifier_n... | int            | variable |         12 |    1 |
+|   8 | price                | int            | variable |         13 |    1 |
+|   9 | printf               | -              | function |         14 |    1 |
++-----+----------------------+----------------+----------+------------+------+
+
+CONSTANT TABLE (5 distinct constants)
++-----+--------------------------------+-------------------+--------------+------+
+| #   | Lexeme                         | Type              | Value        | Uses |
++-----+--------------------------------+-------------------+--------------+------+
+|   0 | 10                             | integer (decimal) | 10           |    1 |
+|   1 | 1                              | integer (decimal) | 1            |    1 |
+|   2 | 25                             | integer (decimal) | 25           |    1 |
+|   3 | 3                              | integer (decimal) | 3            |    1 |
+|   4 | 0                              | integer (decimal) | 0            |    1 |
++-----+--------------------------------+-------------------+--------------+------+
+
+LEXICAL ERRORS AND WARNINGS
+  ERROR   line   5, col   9 : identifier cannot start with a digit: 2total
+  ERROR   line   6, col  16 : invalid digit in octal constant: 089
+  ERROR   line   7, col  18 : too many decimal points: 3.14.15
+  ERROR   line   8, col  18 : invalid suffix on float constant: 2.5xyz
+  ERROR   line   9, col  16 : hex constant has no digits: 0x
+  ERROR   line  10, col  14 : multi-character constant: 'ab'
+  ERROR   line  11, col  18 : empty character constant: ''
+  WARNING line  12, col   9 : identifier longer than 31 characters: this_identifier_name_is_far_too_long_for...
+  ERROR   line  13, col  20 : illegal character: @
+  ERROR   line  14, col  12 : unterminated string literal: "Unclosed string);
+  ERROR   line  17, col   1 : unterminated comment: missing */
+
+TOKEN STATISTICS
+  KEYWORD           11  #########
+  IDENTIFIER        10  ########
+  CONSTANT           5  ####
+  OPERATOR           9  #######
+  SPECIAL SYMBOL    15  ############
+  PREPROCESSOR       2  ##
+  ---------------------
+  Total tokens      52
+  Source lines      17
+  Comments           1
+  Errors            10
+  Warnings           1

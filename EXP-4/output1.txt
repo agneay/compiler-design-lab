@@ -1,0 +1,233 @@
+
+                         LEXICAL ANALYSIS : TOKEN STREAM
++---------+----------------+------------------------+--------------------------------------+
+| Pos     | Token Class    | Lexeme                 | Attribute                            |
++---------+----------------+------------------------+--------------------------------------+
+| 1:1     | PREPROCESSOR   | #include               | directive                            |
+| 1:10    | PREPROCESSOR   | <stdio.h>              | header file (system)                 |
+| 2:1     | PREPROCESSOR   | #define                | directive (macro)                    |
+| 2:9     | IDENTIFIER     | MAX                    | symtab[0] (macro)                    |
+| 2:13    | CONSTANT       | 5                      | integer (decimal) = 5                |
+| 6:1     | KEYWORD        | float                  | data type                            |
+| 6:7     | IDENTIFIER     | average                | symtab[1] (function)                 |
+| 6:14    | SPECIAL SYMBOL | (                      | left parenthesis                     |
+| 6:15    | KEYWORD        | int                    | data type                            |
+| 6:19    | IDENTIFIER     | marks                  | symtab[2]                            |
+| 6:24    | SPECIAL SYMBOL | [                      | left bracket                         |
+| 6:25    | SPECIAL SYMBOL | ]                      | right bracket                        |
+| 6:26    | SPECIAL SYMBOL | ,                      | comma (separator)                    |
+| 6:28    | KEYWORD        | int                    | data type                            |
+| 6:32    | IDENTIFIER     | n                      | symtab[3]                            |
+| 6:33    | SPECIAL SYMBOL | )                      | right parenthesis                    |
+| 6:34    | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 8:1     | KEYWORD        | int                    | data type                            |
+| 8:5     | IDENTIFIER     | main                   | symtab[4] (function)                 |
+| 8:9     | SPECIAL SYMBOL | (                      | left parenthesis                     |
+| 8:10    | SPECIAL SYMBOL | )                      | right parenthesis                    |
+| 9:1     | SPECIAL SYMBOL | {                      | left brace (block start)             |
+| 10:5    | KEYWORD        | int                    | data type                            |
+| 10:9    | IDENTIFIER     | marks                  | symtab[2]                            |
+| 10:14   | SPECIAL SYMBOL | [                      | left bracket                         |
+| 10:15   | IDENTIFIER     | MAX                    | symtab[0] (macro)                    |
+| 10:18   | SPECIAL SYMBOL | ]                      | right bracket                        |
+| 10:20   | OPERATOR       | =                      | assignment                           |
+| 10:22   | SPECIAL SYMBOL | {                      | left brace (block start)             |
+| 10:23   | CONSTANT       | 78                     | integer (decimal) = 78               |
+| 10:25   | SPECIAL SYMBOL | ,                      | comma (separator)                    |
+| 10:27   | CONSTANT       | 92                     | integer (decimal) = 92               |
+| 10:29   | SPECIAL SYMBOL | ,                      | comma (separator)                    |
+| 10:31   | CONSTANT       | 0x41                   | integer (hex) = 65                   |
+| 10:35   | SPECIAL SYMBOL | ,                      | comma (separator)                    |
+| 10:37   | CONSTANT       | 017                    | integer (octal) = 15                 |
+| 10:40   | SPECIAL SYMBOL | ,                      | comma (separator)                    |
+| 10:42   | CONSTANT       | 55                     | integer (decimal) = 55               |
+| 10:44   | SPECIAL SYMBOL | }                      | right brace (block end)              |
+| 10:45   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 11:5    | KEYWORD        | unsigned               | data type                            |
+| 11:14   | KEYWORD        | int                    | data type                            |
+| 11:18   | IDENTIFIER     | count                  | symtab[5]                            |
+| 11:24   | OPERATOR       | =                      | assignment                           |
+| 11:26   | CONSTANT       | 0                      | integer (decimal) = 0                |
+| 11:27   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 12:5    | KEYWORD        | float                  | data type                            |
+| 12:11   | IDENTIFIER     | avg                    | symtab[6]                            |
+| 12:14   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 13:5    | KEYWORD        | char                   | data type                            |
+| 13:10   | IDENTIFIER     | grade                  | symtab[7]                            |
+| 13:16   | OPERATOR       | =                      | assignment                           |
+| 13:18   | CONSTANT       | 'B'                    | character = ASCII 66                 |
+| 13:21   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 15:5    | KEYWORD        | for                    | control flow                         |
+| 15:9    | SPECIAL SYMBOL | (                      | left parenthesis                     |
+| 15:10   | KEYWORD        | int                    | data type                            |
+| 15:14   | IDENTIFIER     | i                      | symtab[8]                            |
+| 15:16   | OPERATOR       | =                      | assignment                           |
+| 15:18   | CONSTANT       | 0                      | integer (decimal) = 0                |
+| 15:19   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 15:21   | IDENTIFIER     | i                      | symtab[8]                            |
+| 15:23   | OPERATOR       | <                      | relational                           |
+| 15:25   | IDENTIFIER     | MAX                    | symtab[0] (macro)                    |
+| 15:28   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 15:30   | IDENTIFIER     | i                      | symtab[8]                            |
+| 15:31   | OPERATOR       | ++                     | increment / decrement                |
+| 15:33   | SPECIAL SYMBOL | )                      | right parenthesis                    |
+| 15:35   | SPECIAL SYMBOL | {                      | left brace (block start)             |
+| 16:9    | KEYWORD        | if                     | control flow                         |
+| 16:12   | SPECIAL SYMBOL | (                      | left parenthesis                     |
+| 16:13   | IDENTIFIER     | marks                  | symtab[2]                            |
+| 16:18   | SPECIAL SYMBOL | [                      | left bracket                         |
+| 16:19   | IDENTIFIER     | i                      | symtab[8]                            |
+| 16:20   | SPECIAL SYMBOL | ]                      | right bracket                        |
+| 16:22   | OPERATOR       | >=                     | relational                           |
+| 16:25   | CONSTANT       | 60                     | integer (decimal) = 60               |
+| 16:28   | OPERATOR       | &&                     | logical                              |
+| 16:31   | IDENTIFIER     | marks                  | symtab[2]                            |
+| 16:36   | SPECIAL SYMBOL | [                      | left bracket                         |
+| 16:37   | IDENTIFIER     | i                      | symtab[8]                            |
+| 16:38   | SPECIAL SYMBOL | ]                      | right bracket                        |
+| 16:40   | OPERATOR       | !=                     | relational                           |
+| 16:43   | CONSTANT       | 100                    | integer (decimal) = 100              |
+| 16:46   | SPECIAL SYMBOL | )                      | right parenthesis                    |
+| 17:13   | IDENTIFIER     | count                  | symtab[5]                            |
+| 17:18   | OPERATOR       | ++                     | increment / decrement                |
+| 17:20   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 18:5    | SPECIAL SYMBOL | }                      | right brace (block end)              |
+| 19:5    | IDENTIFIER     | avg                    | symtab[6]                            |
+| 19:9    | OPERATOR       | =                      | assignment                           |
+| 19:11   | IDENTIFIER     | average                | symtab[1] (function)                 |
+| 19:18   | SPECIAL SYMBOL | (                      | left parenthesis                     |
+| 19:19   | IDENTIFIER     | marks                  | symtab[2]                            |
+| 19:24   | SPECIAL SYMBOL | ,                      | comma (separator)                    |
+| 19:26   | IDENTIFIER     | MAX                    | symtab[0] (macro)                    |
+| 19:29   | SPECIAL SYMBOL | )                      | right parenthesis                    |
+| 19:30   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 20:5    | IDENTIFIER     | grade                  | symtab[7]                            |
+| 20:11   | OPERATOR       | =                      | assignment                           |
+| 20:13   | SPECIAL SYMBOL | (                      | left parenthesis                     |
+| 20:14   | IDENTIFIER     | avg                    | symtab[6]                            |
+| 20:18   | OPERATOR       | >                      | relational                           |
+| 20:20   | CONSTANT       | 75.5                   | floating-point = 75.5                |
+| 20:24   | SPECIAL SYMBOL | )                      | right parenthesis                    |
+| 20:26   | OPERATOR       | ?                      | conditional                          |
+| 20:28   | CONSTANT       | 'A'                    | character = ASCII 65                 |
+| 20:32   | SPECIAL SYMBOL | :                      | colon                                |
+| 20:34   | IDENTIFIER     | grade                  | symtab[7]                            |
+| 20:39   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 21:5    | IDENTIFIER     | printf                 | symtab[9] (function)                 |
+| 21:11   | SPECIAL SYMBOL | (                      | left parenthesis                     |
+| 21:12   | CONSTANT       | "Average = %.2f, Gr... | string = length 27                   |
+| 21:42   | SPECIAL SYMBOL | ,                      | comma (separator)                    |
+| 21:44   | IDENTIFIER     | avg                    | symtab[6]                            |
+| 21:47   | SPECIAL SYMBOL | ,                      | comma (separator)                    |
+| 21:49   | IDENTIFIER     | grade                  | symtab[7]                            |
+| 21:54   | SPECIAL SYMBOL | )                      | right parenthesis                    |
+| 21:55   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 22:5    | KEYWORD        | return                 | control flow                         |
+| 22:12   | CONSTANT       | 0                      | integer (decimal) = 0                |
+| 22:13   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 23:1    | SPECIAL SYMBOL | }                      | right brace (block end)              |
+| 25:1    | KEYWORD        | float                  | data type                            |
+| 25:7    | IDENTIFIER     | average                | symtab[1] (function)                 |
+| 25:14   | SPECIAL SYMBOL | (                      | left parenthesis                     |
+| 25:15   | KEYWORD        | int                    | data type                            |
+| 25:19   | IDENTIFIER     | marks                  | symtab[2]                            |
+| 25:24   | SPECIAL SYMBOL | [                      | left bracket                         |
+| 25:25   | SPECIAL SYMBOL | ]                      | right bracket                        |
+| 25:26   | SPECIAL SYMBOL | ,                      | comma (separator)                    |
+| 25:28   | KEYWORD        | int                    | data type                            |
+| 25:32   | IDENTIFIER     | n                      | symtab[3]                            |
+| 25:33   | SPECIAL SYMBOL | )                      | right parenthesis                    |
+| 26:1    | SPECIAL SYMBOL | {                      | left brace (block start)             |
+| 27:5    | KEYWORD        | long                   | data type                            |
+| 27:10   | IDENTIFIER     | sum                    | symtab[10]                           |
+| 27:14   | OPERATOR       | =                      | assignment                           |
+| 27:16   | CONSTANT       | 0L                     | integer (decimal) = 0                |
+| 27:18   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 28:5    | KEYWORD        | for                    | control flow                         |
+| 28:9    | SPECIAL SYMBOL | (                      | left parenthesis                     |
+| 28:10   | KEYWORD        | int                    | data type                            |
+| 28:14   | IDENTIFIER     | i                      | symtab[8]                            |
+| 28:16   | OPERATOR       | =                      | assignment                           |
+| 28:18   | CONSTANT       | 0                      | integer (decimal) = 0                |
+| 28:19   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 28:21   | IDENTIFIER     | i                      | symtab[8]                            |
+| 28:23   | OPERATOR       | <                      | relational                           |
+| 28:25   | IDENTIFIER     | n                      | symtab[3]                            |
+| 28:26   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 28:28   | IDENTIFIER     | i                      | symtab[8]                            |
+| 28:29   | OPERATOR       | ++                     | increment / decrement                |
+| 28:31   | SPECIAL SYMBOL | )                      | right parenthesis                    |
+| 29:9    | IDENTIFIER     | sum                    | symtab[10]                           |
+| 29:13   | OPERATOR       | +=                     | compound assignment                  |
+| 29:16   | IDENTIFIER     | marks                  | symtab[2]                            |
+| 29:21   | SPECIAL SYMBOL | [                      | left bracket                         |
+| 29:22   | IDENTIFIER     | i                      | symtab[8]                            |
+| 29:23   | SPECIAL SYMBOL | ]                      | right bracket                        |
+| 29:24   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 30:5    | KEYWORD        | return                 | control flow                         |
+| 30:12   | SPECIAL SYMBOL | (                      | left parenthesis                     |
+| 30:13   | KEYWORD        | float                  | data type                            |
+| 30:18   | SPECIAL SYMBOL | )                      | right parenthesis                    |
+| 30:20   | IDENTIFIER     | sum                    | symtab[10]                           |
+| 30:24   | OPERATOR       | /                      | arithmetic                           |
+| 30:26   | IDENTIFIER     | n                      | symtab[3]                            |
+| 30:28   | OPERATOR       | *                      | arithmetic                           |
+| 30:30   | CONSTANT       | 1.0e0                  | floating-point = 1                   |
+| 30:35   | SPECIAL SYMBOL | ;                      | semicolon (terminator)               |
+| 31:1    | SPECIAL SYMBOL | }                      | right brace (block end)              |
++---------+----------------+------------------------+--------------------------------------+
+
+SYMBOL TABLE (11 identifiers)
++-----+----------------------+----------------+----------+------------+------+
+| #   | Name                 | Type           | Kind     | First line | Uses |
++-----+----------------------+----------------+----------+------------+------+
+|   0 | MAX                  | -              | macro    |          2 |    4 |
+|   1 | average              | float          | function |          6 |    3 |
+|   2 | marks                | int            | variable |          6 |    7 |
+|   3 | n                    | int            | variable |          6 |    4 |
+|   4 | main                 | int            | function |          8 |    1 |
+|   5 | count                | unsigned int   | variable |         11 |    2 |
+|   6 | avg                  | float          | variable |         12 |    4 |
+|   7 | grade                | char           | variable |         13 |    4 |
+|   8 | i                    | int            | variable |         15 |    9 |
+|   9 | printf               | -              | function |         21 |    1 |
+|  10 | sum                  | long           | variable |         27 |    3 |
++-----+----------------------+----------------+----------+------------+------+
+
+CONSTANT TABLE (15 distinct constants)
++-----+--------------------------------+-------------------+--------------+------+
+| #   | Lexeme                         | Type              | Value        | Uses |
++-----+--------------------------------+-------------------+--------------+------+
+|   0 | 5                              | integer (decimal) | 5            |    1 |
+|   1 | 78                             | integer (decimal) | 78           |    1 |
+|   2 | 92                             | integer (decimal) | 92           |    1 |
+|   3 | 0x41                           | integer (hex)     | 65           |    1 |
+|   4 | 017                            | integer (octal)   | 15           |    1 |
+|   5 | 55                             | integer (decimal) | 55           |    1 |
+|   6 | 0                              | integer (decimal) | 0            |    4 |
+|   7 | 'B'                            | character         | ASCII 66     |    1 |
+|   8 | 60                             | integer (decimal) | 60           |    1 |
+|   9 | 100                            | integer (decimal) | 100          |    1 |
+|  10 | 75.5                           | floating-point    | 75.5         |    1 |
+|  11 | 'A'                            | character         | ASCII 65     |    1 |
+|  12 | "Average = %.2f, Grade = %c\n" | string            | length 27    |    1 |
+|  13 | 0L                             | integer (decimal) | 0            |    1 |
+|  14 | 1.0e0                          | floating-point    | 1            |    1 |
++-----+--------------------------------+-------------------+--------------+------+
+
+LEXICAL ERRORS AND WARNINGS
+  none - the program is lexically correct
+
+TOKEN STATISTICS
+  KEYWORD           21  #####
+  IDENTIFIER        42  ##########
+  CONSTANT          18  #####
+  OPERATOR          21  #####
+  SPECIAL SYMBOL    67  ################
+  PREPROCESSOR       3  #
+  ---------------------
+  Total tokens     172
+  Source lines      31
+  Comments           2
+  Errors             0
+  Warnings           0

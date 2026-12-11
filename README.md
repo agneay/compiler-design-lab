@@ -8,6 +8,7 @@ Lab programs for the Compiler Design course, built with **Flex (Lex)** and **GCC
 |---|---|
 | [`lex-lab/`](lex-lab/) | Introduction to Lex: lexical analysis programs (2 worked examples + 10 exercises) |
 | [`EXP-3/`](EXP-3/) | LEX Assessment Part II: 5 advanced analyzers (SQL, packet headers, HTML, Python indentation, expressions) using start conditions and stacks |
+| [`EXP-4/`](EXP-4/) | Lexical analyzer for a C-like language: classifies keywords, identifiers, constants, operators and special symbols; builds symbol and constant tables; reports lexical errors with line:column |
 
 More experiments (for example Yacc/Bison parsers) can be added as new top-level folders.
 
@@ -38,4 +39,5 @@ Or build and run every Lex program at once (each result is written to `output.tx
 ```bash
 cd lex-lab && ./run_all.sh     # writes output.txt in each folder
 cd EXP-3 && ./run_all.sh       # writes output1.txt / output2.txt in each folder
+cd EXP-4 && ./run_all.sh       # lexical analyzer: writes output1.txt / output2.txt
 ```
