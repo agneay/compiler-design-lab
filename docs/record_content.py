@@ -14,6 +14,7 @@ LOGO = ROOT / "docs" / "assets" / "amrita-logo.png"
 STUDENT = {
     "Name": "Agneay B Nair",
     "Roll No": "CH.SC.U4CSE24102",
+    "Class": "III – CSE B",
     "Programme": "B.Tech. Computer Science and Engineering",
     "Course": "23CSE314 - Compiler Design Laboratory",
     "Academic Year": "2026 - 2027",

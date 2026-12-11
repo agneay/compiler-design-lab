@@ -214,7 +214,7 @@ def build_html(cfg, exps, pages, theme="amrita", shots=None):
 <div class="l4">LAB RECORD</div>
 <div class="l5">{esc(cfg['subtitle'])}</div>
 <div class="who">NAME : {s['Name'].upper()}<br>ROLL NUMBER : {s['Roll No']}<br>
-COURSE CODE : 23CSE314<br>ACADEMIC YEAR : {s['Academic Year']}</div>
+CLASS : {esc(s['Class'])}<br>COURSE CODE : 23CSE314<br>ACADEMIC YEAR : {s['Academic Year']}</div>
 </section>""")
     else:
         out.append(f"""<section class="page cover">
